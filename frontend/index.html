@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tech Consultant — Unified Control Center</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #3b82f6; --green: #10b981; --amber: #f59e0b; --red: #ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #0b1120; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.3px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+    .ok { border-color: var(--green); color: var(--green); }
+    .down { border-color: var(--red); color: var(--red); }
+    nav { display: flex; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--border); background: #111827; }
+    nav button { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    nav button.active { background: var(--accent); color: #fff; }
+    main { max-width: 1280px; margin: 20px auto; padding: 0 20px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    h2, h3 { margin-top: 0; }
+    textarea, input, select { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin: 6px 0 12px; font-size: 14px; }
+    button.btn { background: var(--accent); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    button.btn-green { background: var(--green); color: #052e16; }
+    button.btn-amber { background: var(--amber); color: #1c1917; }
+    button.btn-red { background: var(--red); color: #fff; }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #334155; margin-right: 6px; }
+    pre { white-space: pre-wrap; background: #0b1120; padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; max-height: 360px; overflow-y: auto; }
+    .bar-bg { background: #0f172a; height: 8px; border-radius: 999px; overflow: hidden; margin: 6px 0; }
+    .bar-fill { background: var(--green); height: 100%; transition: width 0.3s; }
+    .list-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: pointer; }
+    .list-item:hover { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AI Tech Consultant — Plug-and-Play Agency Platform</div>
+    <div class="pills">
+      <span id="p1" class="pill">Task 1 KB (:8001): checking...</span>
+      <span id="p2" class="pill">Task 2 Inbox (:8002): checking...</span>
+      <span id="p3" class="pill">Task 3 Scope (:8003): checking...</span>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" onclick="switchTab('t1', this)">1. Knowledge Brain (RAG)</button>
+    <button onclick="switchTab('t2', this)">2. Inbox Agent &amp; Autonomy</button>
+    <button onclick="switchTab('t3', this)">3. Meeting &rarr; Scope &amp; Diff</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: KNOWLEDGE BRAIN -->
+    <section id="t1" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Grounded Product Q&amp;A (with Citations &amp; Vision)</h3>
+          <label>Ask Brilliant Directories Product Question</label>
+          <textarea id="kbQuestion" rows="3" placeholder="e.g. How do I configure general settings or member features?">How do I configure general settings or member features in Brilliant Directories?</textarea>
+          <div style="display:flex; gap:10px;">
+            <button class="btn" onclick="askKB()">Ask Knowledge Brain</button>
+            <button class="btn btn-amber" onclick="runSync()">Sync 10 More Articles</button>
+          </div>
+          <div id="kbResult" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Human Expert Escalation Queue</h3>
+            <button class="btn" onclick="loadEscalations()">Refresh</button>
+          </div>
+          <p class="meta">Questions with insufficient evidence automatically create an escalation task. Resolving it indexes the verified answer back into ChromaDB memory.</p>
+          <div id="escList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INBOX AGENT -->
+    <section id="t2" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Customer Inbox (50 Realistic Emails)</h3>
+          <select id="emailSelect" onchange="previewEmail()"></select>
+          <div id="emailPreview" class="card" style="background:#0f172a;"></div>
+          <button class="btn" onclick="generateDraft()">Generate Grounded Draft (via Task 1 API)</button>
+          <div id="draftBox" style="margin-top:14px;"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>20-Consecutive-Approval Autonomy &amp; Policy Guardrails</h3>
+            <p class="meta">Categories unlock auto-send eligibility only after 20 consecutive unedited approvals. High-risk categories (refunds, complaints, quotes) are hard-blocked by policy.</p>
+            <div id="autonomyBox"></div>
+          </div>
+          <div class="card">
+            <h3>Versioned Style Rules &amp; Rollback</h3>
+            <div id="styleBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MEETING TO SCOPE -->
+    <section id="t3" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Generate Scope of Work from Meeting Transcript</h3>
+          <label>Project ID</label>
+          <input id="projId" value="localcare_demo" />
+          <label>Select Role-Played Transcript</label>
+          <select id="transcriptSelect"></select>
+          <button class="btn" onclick="generateScope()">Run 5-Stage Multi-Agent Pipeline</button>
+          <hr style="border-color:var(--border); margin:16px 0;" />
+          <h4>Follow-Up Meeting Scope Diff (Meeting C vs. Approved Baseline)</h4>
+          <select id="followupSelect"></select>
+          <button class="btn btn-amber" onclick="runScopeDiff()">Compare Against Approved Baseline</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Deliverables, Config-Before-Code &amp; Human Gate</h3>
+            <div>
+              <button class="btn btn-green" onclick="approveScope()">Approve Baseline</button>
+              <button class="btn" onclick="exportScope()">Export Approved SOW</button>
+            </div>
+          </div>
+          <div id="scopeOutput" style="margin-top:12px;"><p class="meta">Generate a scope on the left to inspect requirements, Task 1 feasibility checks, hour estimates, and client proposal.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API = { t1: "http://127.0.0.1:8001", t2: "http://127.0.0.1:8002", t3: "http://127.0.0.1:8003" };
+    let emailsCache = [], currentDraftId = null, currentVersion = 1;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    async function checkHealth() {
+      const checks = [
+        ["p1", API.t1 + "/health", d => `Task 1 KB (:8001): ${d.active_articles} articles`],
+        ["p2", API.t2 + "/health", d => `Task 2 Inbox (:8002): OK`],
+        ["p3", API.t3 + "/health", d => `Task 3 Scope (:8003): OK`],
+      ];
+      for (const [elId, url, fmt] of checks) {
+        const el = document.getElementById(elId);
+        try {
+          const r = await fetch(url);
+          const d = await r.json();
+          el.textContent = fmt(d);
+          el.className = "pill ok";
+        } catch {
+          el.textContent = el.textContent.split(":")[0] + ": offline";
+          el.className = "pill down";
+        }
+      }
+    }
+
+    // TASK 1
+    async function askKB() {
+      const box = document.getElementById("kbResult");
+      box.innerHTML = "<p class='meta'>Querying hybrid vector + BM25 index and Claude...</p>";
+      const r = await fetch(API.t1 + "/query", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: document.getElementById("kbQuestion").value })
+      });
+      const d = await r.json();
+      const cites = (d.sources || []).map(s => `<li><a href="${s.url}" target="_blank" style="color:#60a5fa">${s.title}</a> (${s.relevance})</li>`).join("");
+      box.innerHTML = `<span class="badge">${d.status}</span><span class="badge">Confidence: ${d.confidence}</span><span class="badge">Cost: ₹${d.telemetry?.cost_inr ?? 0}</span><pre>${d.answer}</pre><h4>Citations</h4><ul>${cites || "<li>None</li>"}</ul>`;
+      loadEscalations();
+    }
+
+    async function runSync() {
+      const box = document.getElementById("kbResult");
+      box.innerHTML = "<p class='meta'>Running incremental sitemap sync...</p>";
+      const r = await fetch(API.t1 + "/ingestion/run", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ limit: 10, enable_vision: true })
+      });
+      const d = await r.json();
+      box.innerHTML = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+      checkHealth();
+    }
+
+    async function loadEscalations() {
+      try {
+        const r = await fetch(API.t1 + "/escalations");
+        const list = await r.json();
+        document.getElementById("escList").innerHTML = list.slice(0, 6).map(e => `
+          <div class="list-item">
+            <div><span class="badge">${e.status}</span> <strong>#${e.id}:</strong> ${e.question}</div>
+            ${e.status === "open" ? `<input id="ans_${e.id}" placeholder="Enter verified expert resolution..." /><button class="btn btn-green" onclick="resolveEsc(${e.id})">Resolve &amp; Index to Memory</button>` : `<p class="meta">Resolved: ${e.expert_answer}</p>`}
+          </div>
+        `).join("") || "<p class='meta'>No escalations yet.</p>";
+      } catch {}
+    }
+
+    async function resolveEsc(id) {
+      const ans = document.getElementById("ans_" + id).value;
+      if (!ans) return;
+      await fetch(`${API.t1}/escalations/${id}/resolve`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expert_answer: ans, scope: "global_policy" })
+      });
+      loadEscalations();
+    }
+
+    // TASK 2
+    async function loadInboxData() {
+      try {
+        const r = await fetch(API.t2 + "/emails");
+        const raw = await r.json();
+        emailsCache = Array.isArray(raw) ? raw.map(x => x.email || x) : (raw.emails || []);
+        const sel = document.getElementById("emailSelect");
+        sel.innerHTML = emailsCache.map(e => `<option value="${e.id}">[${e.split}] ${e.id} — (${e.expectedCategory}) ${e.subject}</option>`).join("");
+        previewEmail();
+        loadAutonomy();
+        loadStyleRules();
+      } catch {}
+    }
+
+    function previewEmail() {
+      const id = document.getElementById("emailSelect").value;
+      const e = emailsCache.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById("emailPreview").innerHTML = `<strong>From:</strong> ${e.senderName} (${e.senderEmail})<br><strong>Subject:</strong> ${e.subject}<p>${e.body}</p>`;
+    }
+
+    async function generateDraft() {
+      const emailId = document.getElementById("emailSelect").value;
+      const box = document.getElementById("draftBox");
+      box.innerHTML = "<p class='meta'>Classifying intent, querying Task 1 KB, and drafting...</p>";
+      const r = await fetch(API.t2 + "/draft", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ emailId })
+      });
+      const d = await r.json();
+      currentDraftId = d.draftId || d.id;
+      const bodyText = d.draftBody || d.suggestedReply || JSON.stringify(d, null, 2);
+      box.innerHTML = `
+        <span class="badge">Category: ${d.category}</span>
+        <span class="badge">Risk: ${d.riskLevel}</span>
+        <span class="badge">Auto-Send Eligible: ${d.autoSendEligible}</span>
+        <textarea id="editedReply" rows="6">${bodyText}</textarea>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-green" onclick="submitFeedback(false)">Approve &amp; Send As-Is</button>
+          <button class="btn btn-amber" onclick="submitFeedback(true)">Save Edit &amp; Send</button>
+        </div>
+      `;
+    }
+
+    async function submitFeedback(edited) {
+      if (!currentDraftId) return;
+      const finalBody = document.getElementById("editedReply").value;
+      await fetch(API.t2 + "/feedback", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draftId: currentDraftId, finalBody, reviewerNotes: edited ? "Human edited tone/steps" : "Approved unedited" })
+      });
+      loadAutonomy();
+      alert(edited ? "Edit saved — consecutive unedited streak reset to 0." : "Approved unedited — consecutive streak incremented!");
+    }
+
+    async function loadAutonomy() {
+      const r = await fetch(API.t2 + "/autonomy");
+      const data = await r.json();
+      const entries = Array.isArray(data) ? data : Object.values(data.categories || data);
+      document.getElementById("autonomyBox").innerHTML = entries.map(c => {
+        const count = c.consecutiveUnedited ?? 0;
+        const pct = Math.min(100, (count / 20) * 100);
+        return `<div style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <strong>${c.category}</strong>
+            <span>${c.hardBlocked ? "🔒 Policy Blocked" : `${count}/20 unedited (Eligible: ${c.autoSendEligible})`}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadStyleRules() {
+      const r = await fetch(API.t2 + "/style-rules");
+      const d = await r.json();
+      document.getElementById("styleBox").innerHTML = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+    }
+
+    // TASK 3
+    async function loadTranscripts() {
+      try {
+        const r = await fetch(API.t3 + "/transcripts");
+        const d = await r.json();
+        const opts = (d.transcripts || []).map(t => `<option value="${t}">${t}</option>`).join("");
+        document.getElementById("transcriptSelect").innerHTML = opts;
+        document.getElementById("followupSelect").innerHTML = opts;
+        if ((d.transcripts || []).includes("meeting_c_followup.txt")) {
+          document.getElementById("followupSelect").value = "meeting_c_followup.txt";
+        }
+      } catch {}
+    }
+
+    async function generateScope() {
+      const out = document.getElementById("scopeOutput");
+      out.innerHTML = "<p class='meta'>Running 5-stage multi-agent pipeline (Analyst -> Task 1 Feasibility -> Scope -> Estimator -> Proposal)...</p>";
+      const r = await fetch(API.t3 + "/projects/generate", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          project_id: document.getElementById("projId").value,
+          name: "Client Directory Scope",
+          transcript_name: document.getElementById("transcriptSelect").value
+        })
+      });
+      const d = await r.json();
+      currentVersion = d.version || 1;
+      const est = d.pipeline?.stage4_estimation || {};
+      const prop = d.pipeline?.stage5_proposal?.proposal_markdown || JSON.stringify(d.pipeline, null, 2);
+      out.innerHTML = `
+        <span class="badge">Version: ${currentVersion}</span>
+        <span class="badge">Status: ${d.status}</span>
+        <span class="badge">Likely Hours: ${est.total_likely_hours ?? "N/A"}h</span>
+        <span class="badge">Config Savings: ${d.pipeline?.stage2_feasibility?.total_hours_saved ?? 0}h saved</span>
+        <pre>${prop}</pre>
+      `;
+    }
+
+    async function approveScope() {
+      const pid = document.getElementById("projId").value;
+      const r = await fetch(`${API.t3}/projects/${pid}/approve`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: currentVersion, approved_by: "senior_consultant" })
+      });
+      const d = await r.json();
+      alert(`Approved version ${d.version} as baseline!`);
+    }
+
+    async function exportScope() {
+      const pid = document.getElementById("projId").value;
+      const r = await fetch(`${API.t3}/projects/${pid}/export`);
+      const d = await r.json();
+      if (!r.ok) { alert("Blocked by Human Approval Gate: " + d.detail); return; }
+      document.getElementById("scopeOutput").innerHTML = `<span class="badge ok">APPROVED EXPORT</span><pre>${d.proposal_markdown}</pre>`;
+    }
+
+    async function runScopeDiff() {
+      const pid = document.getElementById("projId").value;
+      const out = document.getElementById("scopeOutput");
+      out.innerHTML = "<p class='meta'>Comparing follow-up transcript against approved baseline...</p>";
+      const r = await fetch(`${API.t3}/projects/${pid}/diff`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ followup_transcript_name: document.getElementById("followupSelect").value })
+      });
+      const d = await r.json();
+      if (!r.ok) { out.innerHTML = `<p style="color:var(--red)">${d.detail}</p>`; return; }
+      currentVersion = d.followup_version || currentVersion + 1;
+      out.innerHTML = `<span class="badge">Scope Change Report (v${currentVersion} vs Baseline)</span><pre>${JSON.stringify(d, null, 2)}</pre>`;
+    }
+
+    checkHealth();
+    loadEscalations();
+    loadInboxData();
+    loadTranscripts();
+  </script>
+</body>
+</html>
