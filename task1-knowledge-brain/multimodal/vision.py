@@ -43,7 +43,7 @@ async def describe_screenshot(
 
         msg = await _client.messages.create(
             model=CLAUDE_FAST_MODEL,
-            max_tokens=180,
+            max_tokens=800,
             messages=[
                 {
                     "role": "user",
@@ -57,7 +57,7 @@ async def describe_screenshot(
                 }
             ],
         )
-        caption = msg.content[0].text.strip()
+        caption = "\n".join(b.text for b in msg.content if getattr(b, "type", None) == "text").strip()
         is_uncertain = caption.upper().startswith("UNCERTAIN:")
         now = datetime.now(timezone.utc).isoformat()
         with get_conn() as conn:
