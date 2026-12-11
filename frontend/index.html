@@ -227,7 +227,7 @@
     const API = { t1: "http://127.0.0.1:8001", t2: "http://127.0.0.1:8002", t3: "http://127.0.0.1:8003" };
     let emails = [], activeEmailId = null, activeDraftId = null, activeVersion = 1;
 
-    function openTab(id, btn) {
+    function openTab(id, btn) { if (id === "tab2") { initInbox(); loadAutonomyAndRules(); } if (id === "tab3") { initTranscripts(); }
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.add("active");
@@ -307,7 +307,7 @@
         document.getElementById("inboxList").innerHTML = emails.map(e => `
           <div class="email-row" id="row_${e.id}" onclick="selectEmail('${e.id}')">
             <div style="display:flex; justify-content:space-between; font-size:12px;">
-              <strong>${e.senderName}</strong>
+              <strong>${e.senderName || e.fromName || e.sender || e.from || "Customer"}</strong>
               <span class="tag ${e.expectedRisk === 'high' ? 'high' : (e.expectedRisk === 'low' ? 'safe' : '')}">${e.expectedCategory}</span>
             </div>
             <div style="font-size:13px; font-weight:600; margin-top:2px;">${e.subject}</div>
@@ -325,7 +325,7 @@
       if (row) row.classList.add("sel");
       const e = emails.find(x => x.id === id);
       if (!e) return;
-      document.getElementById("selectedEmailCard").innerHTML = `<strong>${e.subject}</strong> <span class="tag">${e.split}</span><div style="color:var(--muted); margin:4px 0;">From: ${e.senderName} &lt;${e.senderEmail}&gt;</div><div>${e.body}</div>`;
+      document.getElementById("selectedEmailCard").innerHTML = `<strong>${e.subject}</strong> <span class="tag">${e.split}</span><div style="color:var(--muted); margin:4px 0;">From: ${e.senderName || e.fromName || e.sender || e.from || "Customer"} &lt;${e.senderEmail || e.fromEmail || "client@example.com"}&gt;</div><div>${e.body}</div>`;
     }
 
     async function draftSelectedEmail() {
@@ -438,10 +438,11 @@
     }
 
     refreshHealth();
-    setInterval(refreshHealth, 5000);
+    setInterval(() => { refreshHealth(); if (!document.getElementById("tSelect").options.length) initTranscripts(); }, 3000);
     loadEscalations();
     initInbox();
     initTranscripts();
   </script>
 </body>
 </html>
+
