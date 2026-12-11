@@ -1,0 +1,8 @@
+[00:00:12] Consultant (Alex): Thanks for joining, Sarah. Today we're scoping the website and directory improvements for LocalCare Network. What are your top priorities?
+[00:01:05] Client (Sarah): Our biggest pain point is directory search. Right now visitors land on the homepage and can't easily filter providers by both category and location at the same time. We want a cleaner search bar with category and location dropdowns.
+[00:02:18] Consultant (Alex): Got it. Are you using the built-in Brilliant Directories search module right now, or a custom widget?
+[00:02:45] Client (Sarah): Just the default one, but maybe it's not configured right. Also, on mobile phones, our member cards look cramped—the phone number and "View Profile" button wrap awkwardly. We need mobile layout improvements so it feels modern.
+[00:04:10] Consultant (Alex): Makes sense. Anything else for the search results or profile pages?
+[00:04:52] Client (Sarah): Yes, we want visitors to be able to sort results by "Verified Members First" and maybe show a "Verified" badge on paid profiles. Oh, and we also want the site to feel "faster and more engaging" overall—maybe some subtle animations or better spacing.
+[00:06:15] Consultant (Alex): Let's make sure we pin down what "faster and more engaging" means, or we can flag that for clarification. What's your target launch date?
+[00:06:50] Client (Sarah): We're aiming for 6 weeks from today—around January 22nd.

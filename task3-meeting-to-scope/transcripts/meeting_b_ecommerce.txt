@@ -1,0 +1,7 @@
+[00:00:10] Consultant (Alex): Hi Marcus, thanks for hopping on. Let's walk through your e-commerce and billing requirements for TradeGuild Pro.
+[00:00:58] Client (Marcus): Sure. First, our checkout flow has too many steps. Right now a member has to create a profile, verify email, and then go to a separate billing page. We want a streamlined single-page checkout where they pick a plan and pay immediately.
+[00:02:20] Consultant (Alex): Understood. Which payment gateway are you using?
+[00:02:42] Client (Marcus): Stripe. We already have a Stripe account, but we need Stripe webhooks configured so that failed renewals automatically downgrade the member's tier and send them a dunning email.
+[00:04:05] Consultant (Alex): Okay, so Stripe payment gateway integration plus automated order and lead email notifications?
+[00:04:30] Client (Marcus): Yes! Whenever a member upgrades or a customer submits a paid lead, both the admin and the member should get an automated email notification with the invoice PDF attached. Also, our ERP system (NetSuite) needs to receive a daily CSV or webhook of all completed orders—that's an external dependency on our IT team.
+[00:06:00] Consultant (Alex): Got it. We'll note the NetSuite IT dependency and Stripe API keys as client responsibilities.

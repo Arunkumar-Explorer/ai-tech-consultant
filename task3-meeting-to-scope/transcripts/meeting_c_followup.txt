@@ -1,0 +1,7 @@
+[00:00:15] Consultant (Alex): Hi Sarah, thanks for the follow-up call on LocalCare Network. We have your approved baseline scope from Meeting A. What's changed?
+[00:01:02] Client (Sarah): Hey Alex! Our board met yesterday and wants two changes. First, instead of just basic category and location dropdowns, we now need a custom ZIP-code radius search (within 10, 25, or 50 miles) combined with a specialty multi-select filter so patients can pick up to 3 specialties at once.
+[00:02:35] Consultant (Alex): That's a significant addition beyond the original search configuration—it will likely require custom search query logic and UI work. Anything else?
+[00:03:10] Client (Sarah): Yes, we decided to drop the "Verified Members First" sorting and Verified badge deliverable for now to keep things focused.
+[00:03:55] Consultant (Alex): Okay, removing the Verified badge/sorting deliverable. What about the timeline?
+[00:04:18] Client (Sarah): The board wants to launch ahead of our regional conference, so we need to move the target delivery date earlier—from January 22nd to January 8th (4 weeks instead of 6).
+[00:05:00] Consultant (Alex): Understood. I'll run a scope diff against our approved baseline and flag the out-of-scope custom radius/multi-filter work and the compressed timeline.
