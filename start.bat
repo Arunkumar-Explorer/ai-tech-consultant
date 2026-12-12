@@ -1,4 +1,5 @@
 @echo off
+set HF_HUB_OFFLINE=1
 echo Launching AI Tech Consultant Platform (Ports 8001, 8002, 8003, 3000)...
 for %%P in (8001 8002 8003 3000) do (
   for /f "tokens=5" %%a in ('netstat -aon ^| findstr :%%P ^| findstr LISTENING') do taskkill /F /PID %%a >nul 2>&1
