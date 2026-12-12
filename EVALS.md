@@ -2,15 +2,17 @@
 
 ## What the numbers measure
 
-On December 13, 2026 I ran 60 known cases against the HTTP workflows in local mode. The three fixtures contain 20 checks each. The runner copied the local knowledge database into a temporary directory. It cleared test drafts, feedback counts, questions and scopes in the copy. The live index continued refreshing independently. See [case results](evals/offline.jsonl) and [runner](evals/run.py).
+On December 13, 2026 the local HTTP workflows passed **56 of 60 known checks** after the import finished. The three fixtures contain 20 checks each. The runner copied the knowledge database into a temporary directory and cleared drafts, feedback counts, questions and scopes in the copy. See [case results](evals/offline.jsonl) and [runner](evals/run.py).
 
-| Workflow | Checks passed | Median elapsed time | Model calls | Estimated API cost |
-|---|---:|---:|---:|---:|
-| Knowledge | 19/20 | 25.66 ms | 0 | $0 |
-| Inbox | 20/20 | 46.82 ms | 0 | $0 |
-| Scope | 18/20 | 55.14 ms | 0 | $0 |
+| Workflow | Checks passed | Median | 95th percentile | Model calls | Estimated API cost |
+|---|---:|---:|---:|---:|---:|
+| Knowledge | 18/20 | 31.75 ms | 62.15 ms | 0 | $0 |
+| Inbox | 20/20 | 63.46 ms | 83.10 ms | 0 | $0 |
+| Scope | 18/20 | 68.99 ms | 256.00 ms | 0 | $0 |
 
-The totals measure a narrow set of behaviors. They cannot establish live model accuracy, API latency or production cost. The run used a partial local index. Repeating after more articles arrive can change which excerpts match. Timings include the in-process request, SQLite work and nested knowledge calls. They exclude browser rendering, initial import, setup and external mail delivery.
+The totals measure a narrow set of behaviors. They cannot establish live model accuracy, API latency or production cost. Timings include the in-process request, SQLite work and nested knowledge calls. They exclude browser rendering, initial import, setup and external mail delivery. The 95th percentile uses the nineteenth sorted observation of twenty.
+
+The sitemap listed 1,560 article URLs. The first pass saved 1,558 records. The second pass visited two outstanding URLs, recorded a video-only page without using it for answers, and excluded a 404. The final index contained 1,559 records and 6,237 image links. A clean copy with just six starter notes passed 12, 20 and 11 checks. An [intermediate run](evals/development.jsonl) with a partial index passed 19, 20 and 18. As the index grew, one general-settings query no longer cleared the excerpt threshold.
 
 ### Scoring rules
 
@@ -27,6 +29,7 @@ A browser check exposed an additional failure. A hosting question returned the r
 | Remaining miss | Observed behavior | Improvement to test |
 |---|---|---|
 | Knowledge 6, website branding | No supported excerpt | Evaluate synonyms for branding and logos on fresh articles |
+| Knowledge 7, general configuration | No supported excerpt | Compare title and paragraph matches on broad requests |
 | Scope 14, member chatbot | Clarification instead of custom | Ask what profile fields can be used and estimate discovery separately |
 | Scope 18, companion app | Clarification instead of custom | Ask about platforms and push provider before pricing |
 

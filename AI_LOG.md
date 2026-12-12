@@ -8,12 +8,13 @@ The Antigravity thread titled “Inbox Agent And Meeting Scope Tasks” is visib
 
 ## Prompt record
 
-The following are identifiable requests or excerpts from the available evidence. This is a partial record. The candidate still needs to select five useful original prompts from the actual histories and describe their own decisions.
+These five excerpts are from the available screenshot and Codex conversation. They document decisions and are a partial record. The candidate should verify the originals against the complete conversations before submission.
 
 - Antigravity screenshot excerpt — “Upgrade frontend/index.html into a rich, feature-packed” followed by a studio design request.
 - Codex project assessment — “either can we continue with this project by making some changes otherwise we can build this from scratch”
 - Codex language decision — “dont use typescipt because after finishing this project i have so much things to focus on and to be strong in interview”
 - Codex evidence check — “what about the chats in antigravity? they asked for chat history right?”
+- Codex requirement check — “tell me why you are asking for a friend without friend cant we finish the project?” This established the difference between practice fixtures and recorded role-plays.
 
 ## Rejected advice
 

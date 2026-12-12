@@ -78,7 +78,7 @@ function refs(s) {
   return s
     .map(
       (x) =>
-        `<details><summary>${esc(x.title)}</summary><p>${esc(x.excerpt)}</p>${x.url.startsWith("https://") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">View article ↗</a>` : "Verified expert"} ${x.images.map((i) => `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.caption)}</a>`).join("")}</details>`,
+        `<details><summary>${esc(x.title)}</summary><p>${esc(x.excerpt)}</p>${x.url.startsWith("https://") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">View article ↗</a>` : "Verified expert"} ${x.images.map((i,n) => `<details><summary>Screenshot ${n+1}</summary><p>${esc(i.caption)}</p><a href="${esc(i.url)}" target="_blank" rel="noopener">View screenshot ↗</a></details>`).join("")}</details>`,
     )
     .join("");
 }
@@ -90,7 +90,7 @@ async function go(name) {
   if (name === "knowledge") {
     screenArea.innerHTML = `<div class="hero"><h1>What would you like to know?</h1><p>Search product guides and answers reviewed by your team.</p>
  <form onsubmit="event.preventDefault();ask()"><input aria-label="Question" required minlength="3" id="q" placeholder="Ask a product question…"><button class="primary">Ask ↗</button></form>
- <div class="actions">${["Can I host WordPress?", "How do I open webmail?", "Where are social media links?"].map((q, i) => btn(q, "suggest(this)")).join("")}</div></div>
+ <div class="actions">${["Can I host WordPress?", "How do I open webmail?", "How to upload a social media sharing image"].map((q) => btn(q, "suggest(this)")).join("")}</div></div>
  <div class="grid"><article id="answers"><h2>Start a conversation</h2><p class="muted">Ask a question above. Open a source to check the evidence, or refer a missing answer to a specialist.</p></article><article><h2>Expert review</h2><div id="queue"></div></article></div>`;
     await queue();
   } else if (name === "inbox") {
@@ -102,7 +102,7 @@ async function go(name) {
   } else {
     meetings = await api("/scope/samples");
     screenArea.innerHTML = `<h1>Meeting to proposal</h1><div class="grid split"><article><h2>Meeting notes</h2><label>Sample or own transcript<select id="sample" onchange="fillMeeting()"><option value="-1">Paste your transcript</option><option value="0">Sample · LocalCare</option><option value="1">Sample · TradeGuild</option><option value="2">Sample · LocalCare follow-up</option></select></label>
- <label>Project<input id="project"></label><label>Approved baseline<select id="base"></select></label><label>Hourly rate (USD)<input id="rate" type="number" min="1" value="75"></label><label>Transcript<textarea id="transcript" rows="7"></textarea></label>
+ <label>Project<input id="project"></label><label>Approved baseline<select id="base"></select></label><label>Hourly rate (USD)<input id="rate" type="number" min="1" value="75"></label><label>Import text file<input type="file" accept=".txt,.md" onchange="readTranscript(this)"></label><label>Transcript<textarea id="transcript" rows="7"></textarea></label>
  ${btn("Generate scope →", "generate()", "primary")}<div id="history"></div></article><article id="scope"><h2>Scope preview</h2><p>Choose a sample or paste meeting notes. Approve the first version before comparing a follow-up.</p></article></div>`;
     await historyList();
   }
@@ -231,6 +231,15 @@ function fillMeeting() {
       ? versions.find((v) => v.project === "LocalCare" && v.approved)?.id || ""
       : "";
 }
+async function readTranscript(field) {
+  const file = field.files[0];
+  if (!file) return;
+  if (file.size > 640000) return notify("Choose a smaller plain-text transcript.");
+  const text = await file.text();
+  if (text.length > 160000) return notify("Split the meeting at 160,000 characters.");
+  $("sample").value = "-1";
+  $("transcript").value = text;
+}
 async function generate() {
   if ($("sample").value === "2" && !$("base").value)
     return notify("Approve the LocalCare baseline first.");
@@ -250,14 +259,29 @@ async function approve(id) {
   render(await api("/scope/" + id + "/approve", {}));
   await historyList();
 }
+async function compareVersion(d) {
+  const prior = await api("/scope/" + d.baseline);
+  if (!$("diff" + d.id)) return;
+  const rows = new Map(prior.items.map(i=>[i.key,{before:i}]));
+  for (const item of d.items) rows.set(item.key,{...rows.get(item.key),after:item});
+  const money = n => "$"+n.toLocaleString();
+  $("diff" + d.id).innerHTML = `<h3>Compared with v${prior.version}</h3>
+    <div class="diff"><b>Work item</b><b>Before</b><b>Now</b>
+    ${Array.from(rows.values(), ({before,after})=>`
+      <span>${esc((after||before).title)}<br><small>${after?.change||"Removed"}</small></span>
+      <span>${before?before.hours+" h<br>"+money(before.hours*prior.rate):"—"}</span>
+      <span>${after?after.hours+" h<br>"+money(after.hours*d.rate):"—"}</span>`).join("")}
+    <b>Total</b><b>${money(prior.price)}</b><b>${money(d.price)}</b></div>`;
+}
 function render(d) {
   $("scope").innerHTML =
     `<div class="row"><h2>${esc(d.project)} · v${d.version}</h2><small>${d.approved ? "Approved" : "Draft"}</small></div>
  <div class="big">${d.hours} h &nbsp; · &nbsp; $${d.price.toLocaleString()}</div>
- ${d.baseline ? `<p>Change from baseline &nbsp; ${d.delta} h / $${d.cost_delta}</p>` : ""}
+ ${d.baseline ? `<p>Change from baseline &nbsp; ${d.delta} h / $${d.cost_delta}</p><div id="diff${d.id}"></div>` : ""}
  ${d.items.map((i) => `<div class="card"><div class="row"><b>${esc(i.title)}</b><b>${i.hours} h · $${i.hours * d.rate}</b></div><small>${i.approach}</small> <small class="${i.extra ? "warn" : ""}">${i.change} ${i.extra ? "· Review separately" : ""}</small><p>${esc(i.acceptance)} ${esc(i.question)}</p><details><summary>Meeting evidence</summary>${esc(i.quote)}${refs(i.sources)}</details></div>`).join("")}
  ${d.removed.map((r) => "<p>Removed · " + esc(r) + "</p>").join("")}<details><summary>Client proposal</summary><pre>${esc(d.proposal)}</pre></details>
  <div class="actions">${d.approved ? `<a href="/scope/${d.id}/export">Download approved proposal ↓</a>` : btn("Approve version", "approve(" + d.id + ")", "primary")}</div>`;
+  if (d.baseline) compareVersion(d);
 }
 update();
 go("knowledge");

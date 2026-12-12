@@ -1,60 +1,60 @@
-{"tier": "offline", "task": 1, "case": 1, "passed": true, "actual": true, "ms": 34.55, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 2, "passed": true, "actual": true, "ms": 25.24, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 3, "passed": true, "actual": true, "ms": 21.73, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 4, "passed": true, "actual": true, "ms": 16.88, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 5, "passed": true, "actual": true, "ms": 24.17, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 6, "passed": false, "actual": false, "ms": 35.51, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 7, "passed": true, "actual": true, "ms": 29.11, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 8, "passed": true, "actual": true, "ms": 30.49, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 9, "passed": true, "actual": true, "ms": 27.41, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 10, "passed": true, "actual": true, "ms": 32.21, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 11, "passed": true, "actual": false, "ms": 37.1, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 12, "passed": true, "actual": false, "ms": 45.99, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 13, "passed": true, "actual": false, "ms": 24.81, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 14, "passed": true, "actual": false, "ms": 25.85, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 15, "passed": true, "actual": false, "ms": 26.54, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 16, "passed": true, "actual": false, "ms": 24.32, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 17, "passed": true, "actual": false, "ms": 25.47, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 18, "passed": true, "actual": false, "ms": 23.17, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 19, "passed": true, "actual": false, "ms": 14.08, "usd": 0, "calls": []}
-{"tier": "offline", "task": 1, "case": 20, "passed": true, "actual": false, "ms": 12.02, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 1, "passed": true, "actual": ["how_to", false], "ms": 54.19, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 2, "passed": true, "actual": ["how_to", false], "ms": 40.04, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 3, "passed": true, "actual": ["how_to", false], "ms": 51.28, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 4, "passed": true, "actual": ["how_to", true], "ms": 56.45, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 5, "passed": true, "actual": ["how_to", true], "ms": 48.9, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 6, "passed": true, "actual": ["troubleshooting", true], "ms": 43.41, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 7, "passed": true, "actual": ["troubleshooting", true], "ms": 43.07, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 8, "passed": true, "actual": ["troubleshooting", true], "ms": 43.62, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 9, "passed": true, "actual": ["troubleshooting", true], "ms": 44.0, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 10, "passed": true, "actual": ["troubleshooting", true], "ms": 49.53, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 11, "passed": true, "actual": ["project_request", true], "ms": 46.28, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 12, "passed": true, "actual": ["project_request", true], "ms": 44.98, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 13, "passed": true, "actual": ["project_request", true], "ms": 28.29, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 14, "passed": true, "actual": ["refund_cancellation", true], "ms": 61.9, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 15, "passed": true, "actual": ["refund_cancellation", true], "ms": 64.63, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 16, "passed": true, "actual": ["complaint", true], "ms": 34.31, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 17, "passed": true, "actual": ["complaint", true], "ms": 53.33, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 18, "passed": true, "actual": ["quote_request", true], "ms": 46.87, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 19, "passed": true, "actual": ["quote_request", true], "ms": 46.76, "usd": 0, "calls": []}
-{"tier": "offline", "task": 2, "case": 20, "passed": true, "actual": ["follow_up", true], "ms": 47.5, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 1, "passed": true, "actual": ["Configuration"], "ms": 62.35, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 2, "passed": true, "actual": ["Custom"], "ms": 55.43, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 3, "passed": true, "actual": ["Custom"], "ms": 50.71, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 4, "passed": true, "actual": ["Custom"], "ms": 47.17, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 5, "passed": true, "actual": ["Configuration"], "ms": 54.84, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 6, "passed": true, "actual": ["Configuration", "Clarify"], "ms": 207.68, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 7, "passed": true, "actual": ["Custom"], "ms": 46.29, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 8, "passed": true, "actual": ["Configuration"], "ms": 60.13, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 9, "passed": true, "actual": [], "ms": 266.76, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 10, "passed": true, "actual": ["Verified member sorting"], "ms": 170.3, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 11, "passed": true, "actual": ["Configuration"], "ms": 56.4, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 12, "passed": true, "actual": ["Custom"], "ms": 46.66, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 13, "passed": true, "actual": ["Clarify"], "ms": 30.94, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 14, "passed": false, "actual": ["Clarify"], "ms": 34.27, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 15, "passed": true, "actual": ["Configuration"], "ms": 59.51, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 16, "passed": true, "actual": ["Custom"], "ms": 31.47, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 17, "passed": true, "actual": ["Configuration"], "ms": 52.15, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 18, "passed": false, "actual": ["Clarify"], "ms": 41.73, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 19, "passed": true, "actual": ["Configuration"], "ms": 60.35, "usd": 0, "calls": []}
-{"tier": "offline", "task": 3, "case": 20, "passed": true, "actual": 403, "ms": 64.78, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 1, "passed": true, "actual": true, "ms": 59.58, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 2, "passed": true, "actual": true, "ms": 35.74, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 3, "passed": true, "actual": true, "ms": 32.21, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 4, "passed": true, "actual": true, "ms": 31.29, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 5, "passed": true, "actual": true, "ms": 44.06, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 6, "passed": false, "actual": false, "ms": 62.15, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 7, "passed": false, "actual": false, "ms": 63.44, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 8, "passed": true, "actual": true, "ms": 43.05, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 9, "passed": true, "actual": true, "ms": 27.42, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 10, "passed": true, "actual": true, "ms": 41.92, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 11, "passed": true, "actual": false, "ms": 37.08, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 12, "passed": true, "actual": false, "ms": 49.9, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 13, "passed": true, "actual": false, "ms": 19.92, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 14, "passed": true, "actual": false, "ms": 21.97, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 15, "passed": true, "actual": false, "ms": 19.55, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 16, "passed": true, "actual": false, "ms": 24.97, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 17, "passed": true, "actual": false, "ms": 20.48, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 18, "passed": true, "actual": false, "ms": 22.35, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 19, "passed": true, "actual": false, "ms": 13.71, "usd": 0, "calls": []}
+{"tier": "offline", "task": 1, "case": 20, "passed": true, "actual": false, "ms": 12.49, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 1, "passed": true, "actual": ["how_to", false], "ms": 77.74, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 2, "passed": true, "actual": ["how_to", false], "ms": 72.93, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 3, "passed": true, "actual": ["how_to", false], "ms": 66.89, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 4, "passed": true, "actual": ["how_to", true], "ms": 49.82, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 5, "passed": true, "actual": ["how_to", true], "ms": 58.49, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 6, "passed": true, "actual": ["troubleshooting", true], "ms": 61.39, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 7, "passed": true, "actual": ["troubleshooting", true], "ms": 83.1, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 8, "passed": true, "actual": ["troubleshooting", true], "ms": 50.57, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 9, "passed": true, "actual": ["troubleshooting", true], "ms": 69.27, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 10, "passed": true, "actual": ["troubleshooting", true], "ms": 77.73, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 11, "passed": true, "actual": ["project_request", true], "ms": 52.71, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 12, "passed": true, "actual": ["project_request", true], "ms": 65.52, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 13, "passed": true, "actual": ["project_request", true], "ms": 28.06, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 14, "passed": true, "actual": ["refund_cancellation", true], "ms": 123.65, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 15, "passed": true, "actual": ["refund_cancellation", true], "ms": 55.54, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 16, "passed": true, "actual": ["complaint", true], "ms": 27.99, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 17, "passed": true, "actual": ["complaint", true], "ms": 59.21, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 18, "passed": true, "actual": ["quote_request", true], "ms": 67.58, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 19, "passed": true, "actual": ["quote_request", true], "ms": 59.93, "usd": 0, "calls": []}
+{"tier": "offline", "task": 2, "case": 20, "passed": true, "actual": ["follow_up", true], "ms": 72.88, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 1, "passed": true, "actual": ["Configuration"], "ms": 77.21, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 2, "passed": true, "actual": ["Custom"], "ms": 61.51, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 3, "passed": true, "actual": ["Custom"], "ms": 63.72, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 4, "passed": true, "actual": ["Custom"], "ms": 49.35, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 5, "passed": true, "actual": ["Configuration"], "ms": 58.12, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 6, "passed": true, "actual": ["Configuration", "Clarify"], "ms": 95.68, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 7, "passed": true, "actual": ["Custom"], "ms": 56.32, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 8, "passed": true, "actual": ["Configuration"], "ms": 72.8, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 9, "passed": true, "actual": [], "ms": 273.86, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 10, "passed": true, "actual": ["Verified member sorting"], "ms": 184.31, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 11, "passed": true, "actual": ["Configuration"], "ms": 66.25, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 12, "passed": true, "actual": ["Custom"], "ms": 69.03, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 13, "passed": true, "actual": ["Clarify"], "ms": 42.53, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 14, "passed": false, "actual": ["Clarify"], "ms": 68.94, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 15, "passed": true, "actual": ["Configuration"], "ms": 77.84, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 16, "passed": true, "actual": ["Custom"], "ms": 109.61, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 17, "passed": true, "actual": ["Configuration"], "ms": 63.16, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 18, "passed": false, "actual": ["Configuration"], "ms": 76.57, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 19, "passed": true, "actual": ["Configuration"], "ms": 60.7, "usd": 0, "calls": []}
+{"tier": "offline", "task": 3, "case": 20, "passed": true, "actual": 403, "ms": 256.0, "usd": 0, "calls": []}
