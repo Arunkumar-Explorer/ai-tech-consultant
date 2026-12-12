@@ -1,0 +1,69 @@
+{
+  "autonomy": {
+    "consecutiveUnedited": 0,
+    "threshold": 20,
+    "autoSendUnlocked": false,
+    "revokedReason": null,
+    "lastUpdatedAt": "2026-12-11T06:52:07.031Z"
+  },
+  "styleRules": [
+    {
+      "id": "rule_v1",
+      "version": 1,
+      "rule": "Keep responses concise, polite, and structured with clear next steps. Never invent pricing, timelines, or product features not grounded in Knowledge Brain evidence.",
+      "category": "all",
+      "active": true,
+      "createdAt": "2026-12-11T06:52:07.031Z"
+    }
+  ],
+  "drafts": {
+    "draft_1796972344381_qfxz5": {
+      "draftId": "draft_1796972344381_qfxz5",
+      "emailId": "email_01",
+      "workspaceId": "brilliant-directories",
+      "category": "how_to",
+      "confidence": 0.95,
+      "draftSubject": "Re: How do I enable recurring annual billing for member plans?",
+      "draftBody": "Hi Maya,\n\nThank you for reaching out, and congratulations on launching your directory on Brilliant Directories!\n\nI've reviewed your question about setting up an annual subscription tier with automatic renewal and connecting Stripe. I wasn't able to find a confirmed set of steps for this in our knowledge base, so I don't want to give you instructions that might not be accurate. I've passed your question to a member of our team who can confirm the exact configuration path in your admin dashboard and walk you through the Stripe connection.\n\nIn the meantime, these related articles may be useful background reading:\n\n- How Do I Cancel Payment Subscriptions - Orders: https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders\n- Signing Up As A Member: https://support.brilliantdirectories.com/support/solutions/articles/5000673889-signing-up-as-a-member\n- Upgrades/Downgrades From Members Perspective: https://support.brilliantdirectories.com/support/solutions/articles/5000673912-upgrades-downgrades-from-members-perspective\n\nIf you can share your current plan setup or any error messages you're seeing, please reply with those details so our specialist can assist more quickly.\n\nBest regards,\nSupport Team",
+      "modelUsed": "claude-haiku-5-5",
+      "kbStatus": "insufficient_evidence",
+      "kbSources": [
+        {
+          "title": "How Do I Cancel Payment Subscriptions - Orders",
+          "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders",
+          "relevance": 0.8077
+        },
+        {
+          "title": "Signing Up As A Member",
+          "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673889-signing-up-as-a-member",
+          "relevance": 0.7067
+        },
+        {
+          "title": "Upgrades/Downgrades From Members Perspective",
+          "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673912-upgrades-downgrades-from-members-perspective",
+          "relevance": 0.6376
+        },
+        {
+          "title": "Upgrades/Downgrades From Members Perspective",
+          "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673912-upgrades-downgrades-from-members-perspective",
+          "relevance": 0.627
+        }
+      ],
+      "appliedRuleVersions": [
+        1
+      ],
+      "promptInjectionDetected": false,
+      "autoSendEligible": false,
+      "autoSendBlockReason": "Hard-blocked: Knowledge Brain flagged insufficient evidence or requires human escalation.",
+      "status": "pending_review",
+      "createdAt": "2026-12-11T06:59:04.381Z",
+      "telemetry": {
+        "latencyMs": 5657,
+        "inputTokens": 1642,
+        "outputTokens": 736,
+        "costInr": 0.3619
+      }
+    }
+  },
+  "feedback": []
+}
