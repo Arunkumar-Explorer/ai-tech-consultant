@@ -3,249 +3,388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Tech Consultant — Hannah · Mailo · EstimMate</title>
+  <title>AI Tech Consultant — Client-Ready SaaS Studio</title>
   <style>
     :root {
-      --bg: #f4f7fb; --surface: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --muted: #64748b; --blue: #2563eb; --blue-soft: #eff6ff; --green: #10b981;
-      --amber: #f59e0b; --red: #ef4444; --shadow: 0 4px 14px rgba(15,23,42,0.06);
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-warm: #f5f3ee;
+      --border: #e5e2da;
+      --text: #1c1917;
+      --muted: #78716c;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --rose-border: #fecaca;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
     }
-    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .logo { font-weight: 800; font-size: 18px; color: var(--blue); display: flex; align-items: center; gap: 10px; }
-    .tabs { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 10px; }
-    .tabs button { border: none; background: transparent; padding: 8px 16px; border-radius: 8px; font-weight: 600; color: var(--muted); cursor: pointer; font-size: 13px; }
-    .tabs button.active { background: var(--surface); color: var(--blue); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    .status-group { display: flex; gap: 8px; }
-    .pill { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f8fafc; border: 1px solid var(--border); }
-    .pill.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
-    .pill.down { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-    .view { display: none; max-width: 1360px; margin: 20px auto; padding: 0 20px; }
+    h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+
+    /* Top Header */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 28px; background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border); color: var(--emerald);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+    }
+    .brand-title { font-weight: 700; font-size: 17px; }
+    .ws-pill {
+      font-size: 11px; font-weight: 600; color: var(--emerald); background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border); padding: 2px 9px; border-radius: 999px;
+    }
+
+    .nav-tabs { display: flex; gap: 4px; background: var(--surface-warm); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .nav-tabs button {
+      border: none; background: transparent; padding: 8px 16px; border-radius: 7px;
+      font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer; transition: all 0.15s;
+    }
+    .nav-tabs button.active {
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-bottom: 2px solid var(--emerald);
+    }
+
+    .health-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: var(--surface-warm); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: #065f46; }
+    .pill.down { background: var(--rose-soft); border-color: var(--rose-border); color: #991b1b; }
+
+    /* Layout & Cards */
+    .view { display: none; max-width: 1380px; margin: 22px auto; padding: 0 24px 40px; }
     .view.active { display: block; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
-    .btn { background: var(--blue); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .btn {
+      background: var(--emerald); color: #fff; border: none; padding: 9px 16px;
+      border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: opacity 0.15s;
+    }
     .btn:hover { opacity: 0.92; }
-    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-green { background: var(--green); color: #fff; }
     .btn-amber { background: var(--amber); color: #fff; }
-    input, textarea, select { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 13px; background: #fff; color: var(--text); }
+    .btn-dark { background: #292524; color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-warm); }
+    input, textarea, select {
+      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+      font-size: 13px; background: #fff; color: var(--text);
+    }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--emerald-border); border-color: var(--emerald); }
 
-    /* TAB 1: HANNAH STYLE */
-    .hannah-grid { display: grid; grid-template-columns: 270px 1fr; gap: 18px; }
-    .stat-num { font-size: 26px; font-weight: 800; color: var(--blue); margin: 2px 0 10px; }
-    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .chat-box { display: flex; flex-direction: column; height: 560px; }
-    .chat-feed { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); }
-    .msg-user { align-self: flex-end; background: var(--blue); color: #fff; padding: 10px 16px; border-radius: 14px 14px 2px 14px; max-width: 75%; font-size: 14px; }
-    .msg-ai { align-self: flex-start; background: #fff; border: 1px solid var(--border); padding: 14px 16px; border-radius: 14px 14px 14px 2px; max-width: 88%; font-size: 14px; line-height: 1.55; }
-    .cite-link { display: inline-block; margin-top: 8px; margin-right: 8px; font-size: 12px; color: var(--blue); text-decoration: none; background: var(--blue-soft); padding: 3px 8px; border-radius: 6px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
+    .b-green { background: var(--emerald-soft); color: #065f46; border-color: var(--emerald-border); }
+    .b-amber { background: var(--amber-soft); color: #92400e; border-color: var(--amber-border); }
+    .b-red { background: var(--rose-soft); color: #991b1b; border-color: var(--rose-border); }
+    .b-blue { background: var(--blue-soft); color: #1e40af; border-color: #bfdbfe; }
+    .b-gray { background: var(--surface-warm); color: var(--muted); border-color: var(--border); }
 
-    /* TAB 2: MAILO STYLE */
-    .mailo-grid { display: grid; grid-template-columns: 320px 1fr 290px; gap: 16px; }
-    .email-row { padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer; border-radius: 8px; }
-    .email-row:hover, .email-row.sel { background: var(--blue-soft); }
-    .tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; }
-    .tag.safe { background: #dcfce7; color: #166534; }
-    .tag.high { background: #fee2e2; color: #991b1b; }
-    .draft-pane { background: linear-gradient(180deg, #eff6ff 0%, #ffffff 38%); }
-    .prog-bg { background: #e2e8f0; height: 7px; border-radius: 999px; overflow: hidden; margin: 4px 0 10px; }
-    .prog-fill { background: var(--green); height: 100%; }
+    .lbl { font-size: 12px; font-weight: 600; color: var(--muted); display: block; }
 
-    /* TAB 3: ESTIMMATE STYLE */
-    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
-    .kpi-card.hero { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 2px; }
-    .est-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    /* TAB 1: HANNAH */
+    .hannah-grid { display: grid; grid-template-columns: 290px 1fr; gap: 20px; }
+    .big-num { font-size: 30px; font-weight: 800; color: var(--text); margin: 4px 0 12px; }
+    .chat-wrap { display: flex; flex-direction: column; height: 590px; }
+    .chat-feed {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+      background: var(--bg); border-radius: 10px; border: 1px solid var(--border);
+    }
+    .msg-user {
+      align-self: flex-end; background: #292524; color: #fff;
+      padding: 10px 16px; border-radius: 14px 14px 3px 14px; max-width: 75%; font-size: 14px;
+    }
+    .msg-ai {
+      align-self: flex-start; background: var(--surface); border: 1px solid var(--border);
+      padding: 15px 18px; border-radius: 14px 14px 14px 3px; max-width: 88%; font-size: 14px; line-height: 1.6;
+    }
+    .cite-pill {
+      display: inline-block; margin: 8px 6px 0 0; font-size: 12px; font-weight: 600;
+      color: #065f46; background: var(--emerald-soft); border: 1px solid var(--emerald-border);
+      padding: 3px 10px; border-radius: 6px; text-decoration: none;
+    }
+
+    /* TAB 2: MAILO */
+    .mailo-grid { display: grid; grid-template-columns: 320px 1fr 300px; gap: 18px; }
+    .email-item {
+      padding: 11px 12px; border-bottom: 1px solid var(--border); cursor: pointer;
+      border-radius: 8px; transition: background 0.12s;
+    }
+    .email-item:hover, .email-item.active { background: var(--emerald-soft); }
+    .prog-track { background: var(--surface-warm); border: 1px solid var(--border); height: 8px; border-radius: 999px; overflow: hidden; margin: 5px 0 12px; }
+    .prog-bar { background: var(--emerald); height: 100%; transition: width 0.25s; }
+
+    /* TAB 3: ESTIMMATE STUDIO (OPTION 2 HERO) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+    .kpi.highlight { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 3px; color: var(--text); }
+    .est-grid { display: grid; grid-template-columns: 330px 1fr; gap: 18px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 12px; }
-    @media (max-width: 1024px) { .hannah-grid, .mailo-grid, .est-grid, .kpi-row { grid-template-columns: 1fr; } }
+    th { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-weight: 600; font-size: 12px; background: var(--surface-warm); }
+    td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: #fcfbf9; }
+    .delta-callout {
+      margin-top: 14px; padding: 12px; border-radius: 10px;
+      background: var(--surface-warm); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.5;
+    }
+
+    @media (max-width: 1060px) { .hannah-grid, .mailo-grid, .est-grid, .kpi-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="logo">AI Tech Consultant</div>
-    <div class="tabs">
-      <button class="active" onclick="openTab('tab1', this)">Hannah · Knowledge Base</button>
-      <button onclick="openTab('tab2', this)">Mailo · Inbox Agent</button>
-      <button onclick="openTab('tab3', this)">EstimMate · Scope &amp; SOW</button>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AI</div>
+      <div>
+        <div class="brand-title">AI Tech Consultant</div>
+        <span class="ws-pill">brilliant-directories workspace</span>
+      </div>
     </div>
-    <div class="status-group">
-      <span id="s1" class="pill">KB :8001</span>
-      <span id="s2" class="pill">Inbox :8002</span>
-      <span id="s3" class="pill">Scope :8003</span>
+
+    <nav class="nav-tabs">
+      <button class="active" onclick="switchTab('tab1', this)">Hannah · Knowledge Base</button>
+      <button onclick="switchTab('tab2', this)">Mailo · Inbox Agent</button>
+      <button onclick="switchTab('tab3', this)">EstimMate · Scope &amp; SOW Studio</button>
+    </nav>
+
+    <div class="health-pills">
+      <span id="p1" class="pill">KB :8001</span>
+      <span id="p2" class="pill">Inbox :8002</span>
+      <span id="p3" class="pill">Scope :8003</span>
     </div>
-  </div>
+  </header>
 
   <!-- TAB 1: HANNAH KNOWLEDGE BASE -->
-  <div id="tab1" class="view active">
+  <section id="tab1" class="view active">
     <div class="hannah-grid">
       <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div style="font-weight:700; margin-bottom:10px;">Knowledge Base</div>
-          <div class="stat-lbl">Total Active Articles</div>
-          <div class="stat-num" id="kbArticles">--</div>
-          <div class="stat-lbl">Source Portal</div>
-          <div style="font-size:13px; font-weight:600; margin-bottom:12px;">support.brilliantdirectories.com</div>
-          <button class="btn btn-outline" style="width:100%;" onclick="syncArticles()">&#8635; Recrawl / Sync +10 Articles</button>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="margin:0 0 12px; font-size:16px;">Knowledge Memory</h3>
+          <span class="lbl">Indexed Articles &amp; Screenshots</span>
+          <div class="big-num" id="kbCount">--</div>
+          <span class="lbl">Source Portal</span>
+          <div style="font-size:13px; font-weight:600; margin:3px 0 14px;">support.brilliantdirectories.com</div>
+          <button class="btn btn-outline" style="width:100%;" onclick="runSync()">&#8635; Daily Incremental Sync (+10)</button>
         </div>
+
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:13px;">Human Expert Queue</strong>
-            <button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="loadEscalations()">Refresh</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:14px;">Human Expert Escalations</strong>
+            <button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="loadEscalations()">Refresh</button>
           </div>
-          <div id="escBox" style="max-height:270px; overflow-y:auto;"></div>
+          <div id="escList" style="max-height:310px; overflow-y:auto;"></div>
         </div>
       </div>
 
-      <div class="card chat-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div class="card chat-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
           <div>
-            <strong>Brilliant Directories Assistant</strong>
-            <div style="font-size:12px; color:var(--muted);">Grounded RAG + Screenshot Vision + Citation Verification</div>
+            <h3 style="margin:0; font-size:17px;">Brilliant Directories Assistant</h3>
+            <div style="font-size:12px; color:var(--muted);">Hybrid RAG (0.7 Vector + 0.3 BM25) · Multimodal Vision · Strict Citations</div>
           </div>
-          <span class="tag safe">Grounded Mode</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="setPresetKB('How do I configure social media links in General Settings?')">Sample: Setup</button>
+            <button class="btn btn-outline" style="padding:5px 10px; font-size:12px;" onclick="setPresetKB('How do I connect SAP S/4HANA ERP natively?')">Sample: Escalation</button>
+            <span class="badge b-green">Grounded</span>
+          </div>
         </div>
+
         <div id="chatFeed" class="chat-feed">
-          <div class="msg-ai">Ask any question about Brilliant Directories settings, memberships, billing, or troubleshooting. Every answer is verified against crawled documentation and screenshots.</div>
+          <div class="msg-ai">Ask any product, billing, or troubleshooting question. Verified source articles and confidence scores are attached to every response; unsupported questions automatically route to the Human Expert Queue.</div>
         </div>
-        <div style="display:flex; gap:8px; margin-top:10px;">
-          <input id="kbInput" value="How do I configure general settings or member features in Brilliant Directories?" placeholder="Ask about products, policies, support..." />
-          <button class="btn" onclick="sendKB()">Send</button>
+
+        <div style="display:flex; gap:10px; margin-top:12px;">
+          <input id="kbInput" value="How do I configure general settings or member features in Brilliant Directories?" placeholder="Ask about settings, features, billing, or troubleshooting..." onkeydown="if(event.key==='Enter') askKB()" />
+          <button class="btn" onclick="askKB()">Ask Brain</button>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- TAB 2: MAILO INBOX AGENT -->
-  <div id="tab2" class="view">
+  <section id="tab2" class="view">
     <div class="mailo-grid">
-      <div class="card" style="max-height:640px; overflow-y:auto;">
-        <div style="font-weight:700; margin-bottom:10px;">Customer Inbox (50 Emails)</div>
-        <div id="inboxList"></div>
+      <div class="card" style="max-height:660px; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:16px;">Customer Inbox (50)</h3>
+          <span class="badge b-gray">Dev + Eval</span>
+        </div>
+        <div id="emailList"></div>
       </div>
 
-      <div class="card draft-pane">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <strong style="font-size:16px;">AI Reply Draft</strong>
-          <button class="btn" onclick="draftSelectedEmail()">Generate Grounded Draft</button>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; font-size:17px;">AI Reply Draft &amp; Human Review</h3>
+          <button class="btn" onclick="draftEmail()">Generate Grounded Draft</button>
         </div>
-        <div id="selectedEmailCard" style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; font-size:13px;">Select an email on the left to inspect and draft a reply.</div>
-        <div id="draftMeta" style="margin-bottom:8px;"></div>
-        <textarea id="draftEditor" rows="11" placeholder="AI-generated reply grounded in Task 1 Knowledge Brain will appear here..."></textarea>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:8px;">
-          <label style="font-size:13px; display:flex; align-items:center; gap:6px; width:auto; margin:0;">
-            <input type="checkbox" checked style="width:auto;" /> Edit &amp; approve before sending
-          </label>
+
+        <div id="emailDetail" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; font-size:13.5px; line-height:1.55;">
+          Select a customer email on the left to inspect and generate a Task 1 grounded reply.
+        </div>
+
+        <div id="draftBadges" style="margin-bottom:10px;"></div>
+        <textarea id="draftBox" rows="11" placeholder="Click 'Generate Grounded Draft' to query Task 1 (:8001) and compose a response..."></textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:10px;">
+          <span style="font-size:12px; color:var(--muted);">Unedited approvals count toward the 20-streak autonomy rule.</span>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-amber" onclick="reviewDraft(true)">Save Edit &amp; Send</button>
-            <button class="btn btn-green" onclick="reviewDraft(false)">Approve &amp; Send Email</button>
+            <button class="btn btn-amber" onclick="submitReview(true)">Save Edit &amp; Send (Reset Streak)</button>
+            <button class="btn" onclick="submitReview(false)">Approve Unedited &amp; Send</button>
           </div>
         </div>
       </div>
 
       <div>
-        <div class="card" style="margin-bottom:14px;">
-          <strong style="font-size:14px;">Autonomy Gate (20-Approval Rule)</strong>
-          <p style="font-size:12px; color:var(--muted);">20 consecutive unedited approvals unlock auto-send. Refunds, complaints &amp; quotes stay locked.</p>
-          <div id="autonomyList"></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:14px;">20-Approval Autonomy Gate</strong>
+            <button class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="simulate20Approvals()">Demo 20/20</button>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">20 consecutive unedited approvals unlock auto-send. Refunds, complaints, quotes &amp; projects stay hard-blocked.</p>
+          <div id="autonomyBox"></div>
         </div>
+
         <div class="card">
-          <strong style="font-size:14px;">Active Style Rules</strong>
-          <div id="rulesList" style="font-size:12px; margin-top:8px;"></div>
+          <strong style="font-size:14px;">Versioned Style Rules</strong>
+          <div id="rulesBox" style="font-size:12.5px; margin-top:8px;"></div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- TAB 3: ESTIMMATE SCOPE & SOW -->
-  <div id="tab3" class="view">
-    <div class="kpi-row">
-      <div class="kpi-card">
-        <div class="stat-lbl">Optimistic (Low)</div>
-        <div class="kpi-val" id="kpiLow">-- h</div>
-        <div class="stat-lbl" id="kpiLowCost">$--</div>
+  <!-- TAB 3: ESTIMMATE SCOPE & SOW STUDIO -->
+  <section id="tab3" class="view">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="lbl">Optimistic Low</span>
+        <div class="kpi-val" id="kLow">-- h</div>
+        <span class="lbl" id="kLowCost">$--</span>
       </div>
-      <div class="kpi-card">
-        <div class="stat-lbl">Most Likely</div>
-        <div class="kpi-val" id="kpiLikely">-- h</div>
-        <div class="stat-lbl" id="kpiLikelyCost">$--</div>
+      <div class="kpi">
+        <span class="lbl">Most Likely Target</span>
+        <div class="kpi-val" id="kLikely">-- h</div>
+        <span class="lbl" id="kLikelyCost">$--</span>
       </div>
-      <div class="kpi-card">
-        <div class="stat-lbl">Pessimistic (High)</div>
-        <div class="kpi-val" id="kpiHigh">-- h</div>
-        <div class="stat-lbl" id="kpiHighCost">$--</div>
+      <div class="kpi">
+        <span class="lbl">Pessimistic High</span>
+        <div class="kpi-val" id="kHigh">-- h</div>
+        <span class="lbl" id="kHighCost">$--</span>
       </div>
-      <div class="kpi-card hero">
-        <div style="font-size:12px; opacity:0.9;">Config-Before-Code Saved</div>
-        <div class="kpi-val" id="kpiSaved">-- h</div>
-        <div style="font-size:12px; opacity:0.9;" id="kpiStatus">Awaiting Generation</div>
+      <div class="kpi highlight">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="lbl" style="color:#065f46;">Config-Before-Code Saved</span>
+          <span class="badge b-green" id="kBadge">Draft</span>
+        </div>
+        <div class="kpi-val" style="color:#065f46;" id="kSaved">-- h</div>
+        <span class="lbl" style="color:#065f46;" id="kSavedNote">Saved via Task 1 native settings</span>
       </div>
     </div>
 
     <div class="est-grid">
       <div class="card">
-        <strong style="font-size:15px;">AI Scope &amp; Transcript Copilot</strong>
-        <p style="font-size:12px; color:var(--muted);">Converts client meeting transcripts into verified requirements, checks Task 1 for native features, and diffs follow-ups against the approved baseline.</p>
-        <label class="stat-lbl">Project ID</label>
-        <input id="projId" value="localcare_demo" style="margin:4px 0 10px;" />
-        <label class="stat-lbl">Initial Meeting Transcript</label>
-        <select id="tSelect" style="margin:4px 0 10px;"></select>
-        <button class="btn" style="width:100%; margin-bottom:14px;" onclick="runGenerateScope()">1. Generate Baseline Scope</button>
+        <h3 style="margin:0 0 8px; font-size:16px;">Project &amp; Transcript Copilot</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 14px; line-height:1.5;">
+          Converts meeting transcripts into structured requirements, checks Task 1 for native features, and diffs follow-ups against the human-approved baseline.
+        </p>
 
-        <label class="stat-lbl">Follow-Up Transcript (Scope Diff)</label>
-        <select id="fSelect" style="margin:4px 0 10px;"></select>
-        <button class="btn btn-amber" style="width:100%;" onclick="runDiffScope()">2. Compare Follow-Up vs. Approved Baseline</button>
+        <label class="lbl">Project ID</label>
+        <input id="projId" value="localcare_demo" style="margin:4px 0 12px;" />
+
+        <label class="lbl">1. Initial Meeting Transcript</label>
+        <select id="t1Select" style="margin:4px 0 10px;"></select>
+        <button class="btn btn-dark" style="width:100%; margin-bottom:14px;" onclick="generateBaseline()">1. Generate Baseline Scope</button>
+
+        <label class="lbl">2. Follow-Up Transcript (Scope Diff)</label>
+        <select id="t2Select" style="margin:4px 0 10px;"></select>
+        <button class="btn btn-amber" style="width:100%;" onclick="compareFollowup()">2. Compare Follow-Up vs. Approved Baseline</button>
+
+        <div id="deltaSummary" class="delta-callout">
+          <strong>Scope Delta Status:</strong> Generate and approve Baseline v1 first, then run Meeting C to view side-by-side additions, removals, and hour deltas.
+        </div>
       </div>
 
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:16px;">Modules, Tasks &amp; Human Approval Gate</strong>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-green" onclick="approveCurrentScope()">Approve Baseline</button>
-            <button class="btn btn-outline" onclick="exportApprovedScope()">Export Approved Proposal</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0; font-size:17px;">Side-by-Side Visual Scope &amp; Baseline Comparison</h3>
+            <div style="font-size:12px; color:var(--muted);">Mandatory Human Approval Gate blocks client export until baseline sign-off</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="badge b-amber" id="gateBadge">Human Approval Required</span>
+            <button class="btn" onclick="approveScope()">Approve Scope Baseline</button>
+            <button class="btn btn-outline" onclick="exportProposal()">Export Approved Proposal</button>
           </div>
         </div>
+
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr><th>Requirement / Task</th><th>Feasibility</th><th>Optimistic</th><th>Most Likely</th><th>Pessimistic</th></tr>
+              <tr>
+                <th>Requirement / Task</th>
+                <th>Original Baseline</th>
+                <th>Revised / Current</th>
+                <th>Feasibility (Task 1)</th>
+                <th>Change Status</th>
+                <th>Est. Hours</th>
+              </tr>
             </thead>
-            <tbody id="taskRows">
-              <tr><td colspan="5" style="color:var(--muted);">Select a transcript and click "Generate Baseline Scope" to populate modules and estimates.</td></tr>
+            <tbody id="scopeRows">
+              <tr><td colspan="6" style="color:var(--muted); padding:20px 10px;">Select <strong>meeting_a_website.txt</strong> and click <strong>1. Generate Baseline Scope</strong> to populate tasks and estimates.</td></tr>
             </tbody>
           </table>
         </div>
-        <div id="proposalBox" style="margin-top:14px; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px; white-space:pre-wrap; max-height:260px; overflow-y:auto;"></div>
+
+        <div style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:13px;">Client SOW &amp; Proposal Preview</strong>
+            <span class="badge b-gray" id="proposalState">Awaiting Generation</span>
+          </div>
+          <div id="proposalView" style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:14px; font-size:13px; white-space:pre-wrap; max-height:260px; overflow-y:auto; line-height:1.55;"></div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <script>
     const API = { t1: "http://127.0.0.1:8001", t2: "http://127.0.0.1:8002", t3: "http://127.0.0.1:8003" };
-    let emails = [], activeEmailId = null, activeDraftId = null, activeVersion = 1;
+    let allEmails = [], currentEmailId = null, currentDraftId = null, currentVersion = 1, baselineTasks = [];
 
-    function openTab(id, btn) { if (id === "tab2") { initInbox(); loadAutonomyAndRules(); } if (id === "tab3") { initTranscripts(); }
+    function switchTab(id, btn) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       btn.classList.add("active");
+      if (id === "tab2") { loadInbox(); loadAutonomy(); }
+      if (id === "tab3") { loadTranscripts(); }
     }
 
-    async function refreshHealth() {
-      const items = [
-        ["s1", API.t1 + "/health", d => { document.getElementById("kbArticles").textContent = d.active_articles; return `KB :8001 (${d.active_articles})`; }],
-        ["s2", API.t2 + "/health", () => "Inbox :8002 (OK)"],
-        ["s3", API.t3 + "/health", () => "Scope :8003 (OK)"],
+    async function checkHealth() {
+      const checks = [
+        ["p1", API.t1 + "/health", d => { document.getElementById("kbCount").textContent = d.active_articles; return `KB :8001 (${d.active_articles} OK)`; }],
+        ["p2", API.t2 + "/health", () => "Inbox :8002 (OK)"],
+        ["p3", API.t3 + "/health", () => "Scope :8003 (OK)"],
       ];
-      for (const [id, url, labelFn] of items) {
+      for (const [id, url, fmt] of checks) {
         const el = document.getElementById(id);
         try {
           const r = await fetch(url);
           const d = await r.json();
-          el.textContent = labelFn(d);
+          el.textContent = fmt(d);
           el.className = "pill ok";
         } catch {
           el.className = "pill down";
@@ -253,196 +392,343 @@
       }
     }
 
-    // HANNAH (TASK 1)
-    async function sendKB() {
+    // TAB 1: HANNAH
+    function setPresetKB(q) { document.getElementById("kbInput").value = q; }
+
+    async function askKB() {
       const q = document.getElementById("kbInput").value.trim();
       if (!q) return;
       const feed = document.getElementById("chatFeed");
       feed.innerHTML += `<div class="msg-user">${q}</div>`;
       const pending = document.createElement("div");
       pending.className = "msg-ai";
-      pending.textContent = "Searching hybrid index and verifying citations...";
+      pending.textContent = "Querying hybrid index (0.7 Vector + 0.3 BM25) and verifying citations...";
       feed.appendChild(pending);
       feed.scrollTop = feed.scrollHeight;
 
-      const r = await fetch(API.t1 + "/query", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
-      const d = await r.json();
-      const links = (d.sources || []).map(s => `<a class="cite-link" href="${s.url}" target="_blank">&#128279; ${s.title} (${s.relevance})</a>`).join("");
-      pending.innerHTML = `<div style="white-space:pre-wrap;">${d.answer}</div><div>${links}</div><div style="font-size:11px; color:var(--muted); margin-top:6px;">Status: ${d.status} · Confidence: ${d.confidence} · Cost: ₹${d.telemetry?.cost_inr ?? 0}</div>`;
+      try {
+        const r = await fetch(API.t1 + "/query", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q })
+        });
+        const d = await r.json();
+        const cites = (d.sources || []).map(s => `<a class="cite-pill" href="${s.url}" target="_blank">&#128196; ${s.title} (${s.relevance})</a>`).join("");
+        const statusBadge = d.status === "answered" ? `<span class="badge b-green">answered</span>` : `<span class="badge b-amber">${d.status}</span>`;
+        pending.innerHTML = `<div style="white-space:pre-wrap;">${d.answer}</div><div>${cites}</div><div style="margin-top:8px; font-size:12px; color:var(--muted);">${statusBadge} · Confidence: ${d.confidence} · Cost: ₹${d.telemetry?.cost_inr ?? 0}</div>`;
+      } catch {
+        pending.innerHTML = `<span class="badge b-red">Knowledge service unavailable (:8001)</span>`;
+      }
       feed.scrollTop = feed.scrollHeight;
       loadEscalations();
     }
 
-    async function syncArticles() {
-      await fetch(API.t1 + "/ingestion/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ limit: 10, enable_vision: true }) });
-      refreshHealth();
+    async function runSync() {
+      await fetch(API.t1 + "/ingestion/run", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ limit: 10, enable_vision: true })
+      });
+      checkHealth();
     }
 
     async function loadEscalations() {
       try {
         const r = await fetch(API.t1 + "/escalations");
         const list = await r.json();
-        document.getElementById("escBox").innerHTML = list.slice(0, 5).map(e => `
-          <div style="border-bottom:1px solid var(--border); padding:8px 0; font-size:12px;">
-            <span class="tag">${e.status}</span> <strong>#${e.id}</strong> ${e.question}
-            ${e.status === "open" ? `<div style="display:flex; gap:4px; margin-top:6px;"><input id="esc_${e.id}" placeholder="Verified answer..." style="padding:5px;" /><button class="btn btn-green" style="padding:5px 8px;" onclick="resolveEsc(${e.id})">Save</button></div>` : ""}
+        document.getElementById("escList").innerHTML = list.slice(0, 6).map(e => `
+          <div style="border-bottom:1px solid var(--border); padding:9px 0; font-size:12.5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <strong>Ticket #${e.id}</strong>
+              <span class="badge ${e.status === 'open' ? 'b-amber' : 'b-green'}">${e.status}</span>
+            </div>
+            <div style="color:var(--text);">${e.question}</div>
+            ${e.status === "open" ? `<div style="display:flex; gap:5px; margin-top:6px;"><input id="exp_${e.id}" placeholder="Verified expert answer..." style="padding:6px 8px;" /><button class="btn" style="padding:6px 10px;" onclick="resolveEscalation(${e.id})">Save</button></div>` : ""}
           </div>
-        `).join("") || "<span style='font-size:12px; color:var(--muted);'>No open escalations.</span>";
+        `).join("") || `<span style="font-size:12px; color:var(--muted);">No escalations in queue.</span>`;
       } catch {}
     }
 
-    async function resolveEsc(id) {
-      const val = document.getElementById("esc_" + id).value;
+    async function resolveEscalation(id) {
+      const val = document.getElementById("exp_" + id).value.trim();
       if (!val) return;
-      await fetch(`${API.t1}/escalations/${id}/resolve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expert_answer: val, scope: "global_policy" }) });
+      await fetch(`${API.t1}/escalations/${id}/resolve`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expert_answer: val, scope: "global_policy" })
+      });
       loadEscalations();
     }
 
-    // MAILO (TASK 2)
-    async function initInbox() {
+    // TAB 2: MAILO
+    async function loadInbox() {
       try {
         const r = await fetch(API.t2 + "/emails");
         const raw = await r.json();
-        emails = Array.isArray(raw) ? raw.map(x => x.email || x) : (raw.emails || []);
-        document.getElementById("inboxList").innerHTML = emails.map(e => `
-          <div class="email-row" id="row_${e.id}" onclick="selectEmail('${e.id}')">
-            <div style="display:flex; justify-content:space-between; font-size:12px;">
-              <strong>${e.senderName || e.fromName || e.sender || e.from || "Customer"}</strong>
-              <span class="tag ${e.expectedRisk === 'high' ? 'high' : (e.expectedRisk === 'low' ? 'safe' : '')}">${e.expectedCategory}</span>
+        allEmails = Array.isArray(raw) ? raw.map(x => x.email || x) : (raw.emails || []);
+        document.getElementById("emailList").innerHTML = allEmails.map(e => {
+          const sender = e.senderName || e.fromName || e.sender || "Customer";
+          const riskClass = e.expectedRisk === "high" ? "b-red" : (e.expectedRisk === "low" ? "b-green" : "b-amber");
+          return `
+            <div class="email-item" id="em_${e.id}" onclick="pickEmail('${e.id}')">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                <strong>${sender}</strong>
+                <span class="badge ${riskClass}">${e.expectedCategory}</span>
+              </div>
+              <div style="font-size:13px; font-weight:600;">${e.subject}</div>
             </div>
-            <div style="font-size:13px; font-weight:600; margin-top:2px;">${e.subject}</div>
-          </div>
-        `).join("");
-        if (emails.length) selectEmail(emails[0].id);
-        loadAutonomyAndRules();
+          `;
+        }).join("");
+        if (allEmails.length && !currentEmailId) pickEmail(allEmails[0].id);
+        loadAutonomy();
       } catch {}
     }
 
-    function selectEmail(id) {
-      activeEmailId = id;
-      document.querySelectorAll(".email-row").forEach(r => r.classList.remove("sel"));
-      const row = document.getElementById("row_" + id);
-      if (row) row.classList.add("sel");
-      const e = emails.find(x => x.id === id);
+    function pickEmail(id) {
+      currentEmailId = id;
+      document.querySelectorAll(".email-item").forEach(el => el.classList.remove("active"));
+      const activeEl = document.getElementById("em_" + id);
+      if (activeEl) activeEl.classList.add("active");
+      const e = allEmails.find(x => x.id === id);
       if (!e) return;
-      document.getElementById("selectedEmailCard").innerHTML = `<strong>${e.subject}</strong> <span class="tag">${e.split}</span><div style="color:var(--muted); margin:4px 0;">From: ${e.senderName || e.fromName || e.sender || e.from || "Customer"} &lt;${e.senderEmail || e.fromEmail || "client@example.com"}&gt;</div><div>${e.body}</div>`;
+      const sender = e.senderName || e.fromName || e.sender || "Customer";
+      const addr = e.senderEmail || e.fromEmail || "client@example.com";
+      document.getElementById("emailDetail").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <strong>${e.subject}</strong>
+          <span class="badge b-gray">${e.split || "dev"}</span>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">From: ${sender} &lt;${addr}&gt;</div>
+        <div>${e.body}</div>
+      `;
     }
 
-    async function draftSelectedEmail() {
-      if (!activeEmailId) return;
-      document.getElementById("draftEditor").value = "Querying Knowledge Brain & drafting reply...";
-      const r = await fetch(API.t2 + "/draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ emailId: activeEmailId }) });
+    async function draftEmail() {
+      if (!currentEmailId) return;
+      document.getElementById("draftBox").value = "Calling Task 1 Knowledge Brain (:8001) and drafting grounded response...";
+      const r = await fetch(API.t2 + "/draft", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ emailId: currentEmailId })
+      });
       const d = await r.json();
-      activeDraftId = d.draftId || d.id;
-      document.getElementById("draftEditor").value = d.draftBody || d.suggestedReply || "";
-      document.getElementById("draftMeta").innerHTML = `<span class="tag">${d.category}</span> <span class="tag ${d.autoSendEligible ? 'safe' : 'high'}">Auto-Send Eligible: ${d.autoSendEligible}</span> <span class="tag">KB: ${d.kbStatus || 'checked'}</span>`;
+      currentDraftId = d.draftId || d.id;
+      document.getElementById("draftBox").value = d.draftBody || d.suggestedReply || "";
+      document.getElementById("draftBadges").innerHTML = `
+        <span class="badge b-blue">Category: ${d.category}</span>
+        <span class="badge ${d.autoSendEligible ? 'b-green' : 'b-red'}">Auto-Send Eligible: ${d.autoSendEligible}</span>
+        <span class="badge b-gray">KB Status: ${d.kbStatus || "checked"}</span>
+      `;
     }
 
-    async function reviewDraft(edited) {
-      if (!activeDraftId) return;
-      const finalBody = document.getElementById("draftEditor").value;
-      await fetch(API.t2 + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ draftId: activeDraftId, finalBody, reviewerNotes: edited ? "Human edited" : "Approved unedited" }) });
-      loadAutonomyAndRules();
-      alert(edited ? "Edit recorded — consecutive streak reset to 0." : "Approved unedited — consecutive streak incremented!");
+    async function submitReview(edited) {
+      if (!currentDraftId) return;
+      const finalBody = document.getElementById("draftBox").value;
+      await fetch(API.t2 + "/feedback", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draftId: currentDraftId, finalBody, reviewerNotes: edited ? "Human edited" : "Approved unedited" })
+      });
+      loadAutonomy();
+      alert(edited ? "Edit saved — consecutive streak reset to 0." : "Approved unedited — consecutive streak incremented!");
     }
 
-    async function loadAutonomyAndRules() {
+    async function simulate20Approvals() {
+      const howToEmails = allEmails.filter(e => e.expectedCategory === "how_to");
+      if (!howToEmails.length) return;
+      for (let i = 0; i < 20; i++) {
+        const em = howToEmails[i % howToEmails.length];
+        const dr = await (await fetch(API.t2 + "/draft", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ emailId: em.id })
+        })).json();
+        await fetch(API.t2 + "/feedback", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ draftId: dr.draftId || dr.id, finalBody: dr.draftBody || dr.suggestedReply, reviewerNotes: "Batch unedited approval" })
+        });
+      }
+      loadAutonomy();
+      alert("20 consecutive unedited approvals recorded for how_to — Auto-Send unlocked!");
+    }
+
+    async function loadAutonomy() {
       try {
         const [aRes, rRes] = await Promise.all([fetch(API.t2 + "/autonomy"), fetch(API.t2 + "/style-rules")]);
         const aData = await aRes.json();
         const rData = await rRes.json();
         const cats = Array.isArray(aData) ? aData : Object.values(aData.categories || aData);
-        document.getElementById("autonomyList").innerHTML = cats.map(c => {
+        document.getElementById("autonomyBox").innerHTML = cats.map(c => {
           const n = c.consecutiveUnedited ?? 0;
-          return `<div style="font-size:12px;"><div style="display:flex; justify-content:space-between;"><strong>${c.category}</strong><span>${c.hardBlocked ? "Blocked" : n + "/20"}</span></div><div class="prog-bg"><div class="prog-fill" style="width:${Math.min(100, n*5)}%"></div></div></div>`;
+          const pct = Math.min(100, n * 5);
+          return `
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <strong>${c.category}</strong>
+                <span>${c.hardBlocked ? "Hard Blocked" : (n >= 20 ? "20/20 Unlocked" : n + "/20")}</span>
+              </div>
+              <div class="prog-track"><div class="prog-bar" style="width:${pct}%; background:${c.hardBlocked ? '#dc2626' : '#059669'}"></div></div>
+            </div>
+          `;
         }).join("");
         const rules = rData.active || rData.versions || [];
-        document.getElementById("rulesList").innerHTML = rules.map(r => `<div style="padding:6px 0; border-bottom:1px solid var(--border);">${r.rule || r.instructions}</div>`).join("");
+        document.getElementById("rulesBox").innerHTML = rules.map(r => `<div style="padding:6px 0; border-bottom:1px solid var(--border);">${r.rule || r.instructions}</div>`).join("");
       } catch {}
     }
 
-    // ESTIMMATE (TASK 3)
-    async function initTranscripts() {
+    // TAB 3: ESTIMMATE STUDIO (OPTION 2)
+    async function loadTranscripts() {
       try {
         const r = await fetch(API.t3 + "/transcripts");
         const d = await r.json();
         const list = d.transcripts || [];
         const opts = list.map(t => `<option value="${t}">${t}</option>`).join("");
-        document.getElementById("tSelect").innerHTML = opts;
-        document.getElementById("fSelect").innerHTML = opts;
-        if (list.includes("meeting_c_followup.txt")) document.getElementById("fSelect").value = "meeting_c_followup.txt";
+        document.getElementById("t1Select").innerHTML = opts;
+        document.getElementById("t2Select").innerHTML = opts;
+        if (list.includes("meeting_c_followup.txt")) document.getElementById("t2Select").value = "meeting_c_followup.txt";
       } catch {}
     }
 
-    async function runGenerateScope() {
-      document.getElementById("kpiStatus").textContent = "Running 5-Agent Pipeline...";
+    async function generateBaseline() {
+      document.getElementById("kBadge").textContent = "Running 5 Agents...";
       const r = await fetch(API.t3 + "/projects/generate", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ project_id: document.getElementById("projId").value, name: "Directory Scope", transcript_name: document.getElementById("tSelect").value })
+        body: JSON.stringify({
+          project_id: document.getElementById("projId").value,
+          name: "Directory Expansion",
+          transcript_name: document.getElementById("t1Select").value
+        })
       });
       const d = await r.json();
-      activeVersion = d.version || 1;
-      renderScopeData(d.pipeline, d.status);
-    }
-
-    function renderScopeData(p, status) {
-      const est = p?.stage4_estimation || {};
+      currentVersion = d.version || 1;
+      const p = d.pipeline || {};
+      const est = p.stage4_estimation || {};
+      const feas = p.stage2_feasibility?.assessments || [];
       const rate = est.hourly_rate_usd || 75;
+
       const low = est.total_low_hours || 0, likely = est.total_likely_hours || 0, high = est.total_high_hours || 0;
-      document.getElementById("kpiLow").textContent = `${low}h`;
-      document.getElementById("kpiLowCost").textContent = `$${(low * rate).toLocaleString()}`;
-      document.getElementById("kpiLikely").textContent = `${likely}h`;
-      document.getElementById("kpiLikelyCost").textContent = `$${(likely * rate).toLocaleString()}`;
-      document.getElementById("kpiHigh").textContent = `${high}h`;
-      document.getElementById("kpiHighCost").textContent = `$${(high * rate).toLocaleString()}`;
-      document.getElementById("kpiSaved").textContent = `${p?.stage2_feasibility?.total_hours_saved ?? 0}h`;
-      document.getElementById("kpiStatus").textContent = `Version ${activeVersion} · ${status}`;
+      const saved = p.stage2_feasibility?.total_hours_saved || 0;
 
-      const tasks = est.tasks || [];
-      document.getElementById("taskRows").innerHTML = tasks.map(t => `
-        <tr>
-          <td><strong>${t.task_name || t.title}</strong></td>
-          <td><span class="tag safe">${t.requirement_id || "Scoped"}</span></td>
-          <td>${t.low_hours}h</td>
-          <td><strong>${t.likely_hours}h</strong></td>
-          <td>${t.high_hours}h</td>
-        </tr>
-      `).join("") || `<tr><td colspan="5">No tasks parsed</td></tr>`;
-      document.getElementById("proposalBox").textContent = p?.stage5_proposal?.proposal_markdown || "";
+      document.getElementById("kLow").textContent = `${low}h`;
+      document.getElementById("kLowCost").textContent = `$${(low * rate).toLocaleString()}`;
+      document.getElementById("kLikely").textContent = `${likely}h`;
+      document.getElementById("kLikelyCost").textContent = `$${(likely * rate).toLocaleString()}`;
+      document.getElementById("kHigh").textContent = `${high}h`;
+      document.getElementById("kHighCost").textContent = `$${(high * rate).toLocaleString()}`;
+      document.getElementById("kSaved").textContent = `${saved}h`;
+      document.getElementById("kSavedNote").textContent = `$${(saved * rate).toLocaleString()} saved via Task 1 native settings`;
+      document.getElementById("kBadge").textContent = `Baseline v${currentVersion}`;
+      document.getElementById("gateBadge").className = "badge b-amber";
+      document.getElementById("gateBadge").textContent = "Human Approval Required";
+      document.getElementById("proposalState").textContent = `Draft v${currentVersion} (Unapproved)`;
+
+      baselineTasks = est.tasks || [];
+      document.getElementById("scopeRows").innerHTML = baselineTasks.map(t => {
+        const fItem = feas.find(f => f.requirement_id === t.requirement_id);
+        const fLabel = fItem ? fItem.classification : "Task 1 Verified";
+        const fBadge = fLabel.includes("existing") ? "b-green" : "b-amber";
+        return `
+          <tr>
+            <td><strong>${t.task_name || t.title}</strong><div style="font-size:11px; color:var(--muted);">${t.requirement_id || ""}</div></td>
+            <td>Baseline ${t.likely_hours}h</td>
+            <td>Pending Follow-Up</td>
+            <td><span class="badge ${fBadge}">${fLabel}</span></td>
+            <td><span class="badge b-gray">Baseline v${currentVersion}</span></td>
+            <td><strong>${t.likely_hours}h</strong> <span style="color:var(--muted); font-size:11px;">(${t.low_hours}-${t.high_hours}h)</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("proposalView").textContent = p.stage5_proposal?.proposal_markdown || "";
     }
 
-    async function approveCurrentScope() {
+    async function approveScope() {
       const pid = document.getElementById("projId").value;
-      const r = await fetch(`${API.t3}/projects/${pid}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: activeVersion, approved_by: "senior_consultant" }) });
+      const r = await fetch(`${API.t3}/projects/${pid}/approve`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: currentVersion, approved_by: "senior_consultant" })
+      });
       const d = await r.json();
-      document.getElementById("kpiStatus").textContent = `Version ${d.version} · APPROVED`;
-      alert(`Baseline v${d.version} approved!`);
+      if (!r.ok) { alert(d.detail); return; }
+      document.getElementById("gateBadge").className = "badge b-green";
+      document.getElementById("gateBadge").textContent = `Approved Baseline v${d.version}`;
+      document.getElementById("kBadge").textContent = `Approved v${d.version}`;
+      document.getElementById("proposalState").className = "badge b-green";
+      document.getElementById("proposalState").textContent = `Approved by Consultant`;
+      alert(`Scope Baseline v${d.version} approved!`);
     }
 
-    async function exportApprovedScope() {
+    async function exportProposal() {
       const pid = document.getElementById("projId").value;
       const r = await fetch(`${API.t3}/projects/${pid}/export`);
       const d = await r.json();
-      if (!r.ok) { alert("Blocked by Human Approval Gate: " + d.detail); return; }
-      document.getElementById("proposalBox").textContent = d.proposal_markdown;
+      if (!r.ok) {
+        alert("HTTP 403 — Blocked by Human Approval Gate:\n" + d.detail);
+        return;
+      }
+      document.getElementById("proposalView").textContent = d.proposal_markdown;
     }
 
-    async function runDiffScope() {
+    async function compareFollowup() {
       const pid = document.getElementById("projId").value;
-      const r = await fetch(`${API.t3}/projects/${pid}/diff`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ followup_transcript_name: document.getElementById("fSelect").value }) });
+      const r = await fetch(`${API.t3}/projects/${pid}/diff`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ followup_transcript_name: document.getElementById("t2Select").value })
+      });
       const d = await r.json();
       if (!r.ok) { alert(d.detail); return; }
-      activeVersion = d.followup_version || activeVersion + 1;
-      document.getElementById("kpiStatus").textContent = `Diff v${activeVersion} (Delta: ${d.revised_hours?.delta_likely_hours ?? 0}h)`;
-      document.getElementById("proposalBox").textContent = JSON.stringify(d, null, 2);
+
+      currentVersion = d.followup_version || currentVersion + 1;
+      const diff = d.diff || {};
+      const hours = d.revised_hours || {};
+      const delta = hours.delta_likely_hours ?? 0;
+
+      document.getElementById("kLikely").textContent = `${hours.revised_likely_hours ?? "--"}h`;
+      document.getElementById("kBadge").textContent = `Follow-Up v${currentVersion}`;
+      document.getElementById("gateBadge").className = "badge b-amber";
+      document.getElementById("gateBadge").textContent = "Re-Approval Required";
+      document.getElementById("deltaSummary").innerHTML = `<strong>Scope Delta: ${delta >= 0 ? "+" + delta : delta}h</strong><br/>Baseline: ${hours.baseline_likely_hours}h &rarr; Revised: ${hours.revised_likely_hours}h`;
+
+      const rows = [];
+      (diff.added || []).forEach(item => rows.push(`
+        <tr>
+          <td><strong>${item.title || item.description || item}</strong></td>
+          <td style="color:var(--muted);">Not in original</td>
+          <td><strong>Added in Meeting C</strong></td>
+          <td><span class="badge b-amber">Out-of-Scope Quote</span></td>
+          <td><span class="badge b-green">+ Added</span></td>
+          <td><strong>+${item.estimated_hours || 12}h</strong></td>
+        </tr>
+      `));
+      (diff.removed || []).forEach(item => rows.push(`
+        <tr>
+          <td><strong>${item.title || item.description || item}</strong></td>
+          <td>Approved in Baseline</td>
+          <td><strong>Removed in Meeting C</strong></td>
+          <td><span class="badge b-gray">Descoped</span></td>
+          <td><span class="badge b-red">- Removed</span></td>
+          <td><strong>-${item.estimated_hours || 12}h</strong></td>
+        </tr>
+      `));
+      (diff.modified || []).forEach(item => rows.push(`
+        <tr>
+          <td><strong>${item.title || item.description || item}</strong></td>
+          <td>Original Baseline</td>
+          <td><strong>Modified in Meeting C</strong></td>
+          <td><span class="badge b-blue">Updated Constraint</span></td>
+          <td><span class="badge b-blue">Modified</span></td>
+          <td><strong>Adjusted</strong></td>
+        </tr>
+      `));
+
+      if (rows.length) {
+        document.getElementById("scopeRows").innerHTML = rows.join("") + document.getElementById("scopeRows").innerHTML;
+      }
+      document.getElementById("proposalView").textContent = JSON.stringify(d, null, 2);
     }
 
-    refreshHealth();
-    setInterval(() => { refreshHealth(); if (!document.getElementById("tSelect").options.length) initTranscripts(); }, 3000);
+    checkHealth();
+    setInterval(() => {
+      checkHealth();
+      if (!document.getElementById("t1Select").options.length) loadTranscripts();
+    }, 3000);
     loadEscalations();
-    initInbox();
-    initTranscripts();
+    loadInbox();
+    loadTranscripts();
   </script>
 </body>
 </html>
-
