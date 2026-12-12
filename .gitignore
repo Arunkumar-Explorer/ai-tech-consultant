@@ -12,3 +12,4 @@ private/
 *.mp4
 evals/live.jsonl
 .pytest_cache/
+.ruff_cache/

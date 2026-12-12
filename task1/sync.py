@@ -71,6 +71,7 @@ class Article(HTMLParser):
         self.title = ""
         self.parts: list[str] = []
         self.images: list[dict] = []
+        self.embedded_video = False
         self.trail: list[str] = []
 
     def handle_starttag(self, tag, attrs):
@@ -85,6 +86,8 @@ class Article(HTMLParser):
             return
         if tag == "h1":
             self.h1 = True
+        if tag == "iframe" and "youtube.com/embed/" in (a.get("src") or ""):
+            self.embedded_video = True
         if tag in ("style", "script"):
             self.skip = True
         if tag in ("h2", "h3", "h4", "p", "li", "tr", "br", "div"):
@@ -123,6 +126,10 @@ class Article(HTMLParser):
     def result(self) -> tuple:
         lines = [s.strip() for s in "".join(self.parts).splitlines() if s.strip()]
         body = "\n".join(s for s in lines if not s.startswith("Link:"))
+        if not body and self.embedded_video:
+            body = "Embedded video only. Open the source to watch it. No verified transcript is available."
+        if not body and self.images:
+            body = "Image-only guide. Review the source screenshots before using these instructions."
         if not self.title or len(body) < 15:
             raise ValueError("No readable article")
         trail = self.trail + [""] * 3
@@ -293,7 +300,12 @@ async def sync(job: int, batch: int | None = None) -> None:
                         with db() as c:
                             c.execute("delete from docs where url=?", (url,))
                             c.execute("delete from search where url=?", (url,))
-                        raise ValueError("404")
+                            c.execute(
+                                "update sync set removed=removed+1,detail=? where id=?",
+                                ("HTTP 404: " + url, job),
+                            )
+                        detail = "HTTP 404: " + url
+                        continue
                     page = Article(url)
                     page.feed(r.text)
                     title, body, section, folder, images = page.result()

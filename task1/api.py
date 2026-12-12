@@ -64,6 +64,11 @@ def retrieve(q: str) -> list[dict]:
         ).fetchall()
     found = []
     for d in items:
+        if d["body"].startswith("Embedded video only.") or (
+            d["body"].startswith("Image-only guide.")
+            and not any(im.get("caption") for im in json.loads(d["images"]))
+        ):
+            continue
         lines = [
             l
             for l in d["fulltext"].splitlines()

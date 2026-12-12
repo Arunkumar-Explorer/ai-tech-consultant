@@ -4,7 +4,7 @@ A support team can check a product fact, review a customer reply and price a cha
 
 ## Start on Windows
 
-Install Python 3.10+ with pip. From the project folder run **` .\start.bat `** and open [Consult Desk](http://127.0.0.1:8765). The launcher checks dependencies and installs missing packages into a local virtual environment. On other platforms install `requirements.txt` and run `python main.py`. Stop with Ctrl+C.
+Install Python 3.10+ with pip. From the project folder run **`.\start.bat`** and open [Consult Desk](http://127.0.0.1:8765). The launcher checks dependencies and installs missing packages into a local virtual environment. On other platforms install `requirements.txt` and run `python main.py`. Stop with Ctrl+C.
 
 The default uses local excerpts and rule-based previews. Six starter notes work immediately. The public sitemap imports one article at a time in the background and checks daily while running. Set `DAILY_SYNC=no` to disable background network access. An interrupted job expires after four hours. Run `python -m task1.sync` for a manual pass. Use the index button to inspect progress.
 
