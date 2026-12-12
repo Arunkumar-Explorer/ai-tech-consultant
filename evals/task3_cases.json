@@ -1,0 +1,102 @@
+[
+  [
+    "Use existing location search settings in Brilliant Directories.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Build a custom 3-specialty multi-select filter with ZIP radius.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Add custom automated PDF tax invoice generation.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Sync leads two-way with NetSuite ERP via custom middleware.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Configure standard member welcome email template.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Make the website search faster and more engaging.",
+    "needs_clarification",
+    false
+  ],
+  [
+    "Integrate custom Auth0 SAML enterprise single sign-on.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Enable standard member star ratings and reviews.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Move launch deadline earlier by 2 weeks with added scope.",
+    "scope_change_flagged",
+    true
+  ],
+  [
+    "Remove Verified badge sorting from approved baseline.",
+    "scope_change_flagged",
+    true
+  ],
+  [
+    "Configure Google Maps API key for address autocomplete.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Build custom split-payout Stripe Connect marketplace.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Improve mobile responsiveness across custom landing pages.",
+    "existing_feature_with_limitation",
+    false
+  ],
+  [
+    "Add AI chatbot trained on member directory profiles.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Export member list for quarterly newsletter.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Custom bilingual English/Spanish URL routing and switcher.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Connect custom domain DNS and activate SSL.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Build native iOS push notification companion app.",
+    "potential_custom_development",
+    true
+  ],
+  [
+    "Set up standard Stripe subscription billing tiers.",
+    "existing_configuration",
+    false
+  ],
+  [
+    "Unapproved scope export before human sign-off.",
+    "blocked_until_approved",
+    true
+  ]
+]

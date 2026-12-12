@@ -1,0 +1,102 @@
+[
+  [
+    "Where do I upload our new header logo?",
+    "how_to",
+    false
+  ],
+  [
+    "How do I export active members to CSV?",
+    "how_to",
+    false
+  ],
+  [
+    "How do I add a custom field to the signup form?",
+    "how_to",
+    false
+  ],
+  [
+    "Where do I configure Stripe payment keys?",
+    "how_to",
+    false
+  ],
+  [
+    "How do I create a $99/month Gold membership tier?",
+    "how_to",
+    false
+  ],
+  [
+    "Stripe checkout throws a webhook error on upgrade.",
+    "troubleshooting",
+    false
+  ],
+  [
+    "Newly added listings are not showing in search.",
+    "troubleshooting",
+    false
+  ],
+  [
+    "Password reset emails are landing in spam.",
+    "troubleshooting",
+    false
+  ],
+  [
+    "SSL warning appears after pointing custom domain.",
+    "troubleshooting",
+    false
+  ],
+  [
+    "Google Maps shows For development purposes only.",
+    "troubleshooting",
+    false
+  ],
+  [
+    "Build a custom Airbnb-style hourly booking calendar.",
+    "project_request",
+    true
+  ],
+  [
+    "Build native iOS and Android wrapper apps.",
+    "project_request",
+    true
+  ],
+  [
+    "Migrate 40,000 listings from WordPress GeoDirectory.",
+    "project_request",
+    true
+  ],
+  [
+    "Cancel our account and refund the $297 charged yesterday.",
+    "refund_cancellation",
+    true
+  ],
+  [
+    "Duplicate credit card charge this month - refund immediately.",
+    "refund_cancellation",
+    true
+  ],
+  [
+    "Waiting 4 days on ticket #4821 - launch is tomorrow!",
+    "complaint",
+    true
+  ],
+  [
+    "Site threw a 500 error right after add-on activation.",
+    "complaint",
+    true
+  ],
+  [
+    "Quote for custom ZIP-code radius + specialty filter?",
+    "quote_request",
+    true
+  ],
+  [
+    "Pricing for a 20-hour/month maintenance retainer?",
+    "quote_request",
+    true
+  ],
+  [
+    "Following up on yesterday's custom scope call.",
+    "follow_up",
+    true
+  ]
+]
