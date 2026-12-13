@@ -54,13 +54,13 @@ Only routine, supported how-to messages can qualify. On the twentieth qualifying
 
 ### From discussion to change order
 
-The analyst reads overlapping blocks of long transcripts and returns requirements with source quotations. Live quotes must appear in the original block. Keys connect follow-up changes to baseline items. The estimator checks the knowledge API and distinguishes configuration, custom work and questions. Unclear work has zero priced hours. Zero means excluded pending clarification, never a promise to deliver for free.
+The analyst reads overlapping blocks of long transcripts and returns requirements with source quotations. For blocks of 500 characters or more, the model selects numbered passages and the server copies their text. Live quotes must appear in the original block. A reviewer still has to check relevance. Keys connect follow-up changes to baseline items. The estimator checks the knowledge API and distinguishes configuration, custom work and questions. Unclear work has zero priced hours. Zero means excluded pending clarification, never a promise to deliver for free.
 
 The proposal builder multiplies each item's hours by the rate, sums costs, retains unmentioned baseline items and lists removals. Added and changed work receives a separate review label. A version starts as a draft. Download requires its own approval. The earlier approval cannot authorize a new export. A person can still copy preview text, so this is a workflow control for a trusted local user.
 
 ## 4. Trade-offs and next steps
 
-The proposed live routing uses the configured fast model for evidence checks, screenshot descriptions and routine messages. The smart model handles riskier replies and meeting reasoning. This is a hypothesis. A valid routing decision needs paired live observations. The evaluation runner overrides routing for each comparison. The shared prompt version is stored with token usage. Git retains prompt changes.
+The live default is Haiku across all workflows. On the paired development set it matched or exceeded Sonnet's pass count in each group with lower cost and median latency. See [the results](EVALS.md) for the limits of that comparison. Both choices share the same validation and human review gates. The evaluation runner overrides routing for each comparison. The shared prompt version is stored with token usage. Git retains prompt changes.
 
 I chose a local database, editable text and Markdown export to keep the demo inspectable. Multi-user accounts, an SMTP connector, calendar integration, branded PDF templates and vector infrastructure would add setup before testing the central decisions. The immediate next work is to assess evidence quality, estimate error and repeated edits on fresh client examples.
 

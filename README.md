@@ -21,3 +21,5 @@ Copy `.env.example` to `.env`. Set your Anthropic key locally, verify model IDs 
 For local screenshot text recognition on Windows, install `python -m pip install -r requirements-ocr.txt` in the interpreter that runs the app, set `LOCAL_OCR=yes` and choose a positive `VISION_LIMIT`. This processes a limited number of images per pass. It can read labels but cannot reliably identify visual states.
 
 Run `python -m unittest discover -s tests -v` and `python -m evals.run`. Paid comparisons require explicit `--live` and live configuration. See [design](DESIGN.md), [results](EVALS.md) and [AI usage](AI_LOG.md). Local API documentation covers [knowledge](http://127.0.0.1:8765/brain/docs) and [other workflows](http://127.0.0.1:8765/docs).
+
+For the paired Claude benchmark, finish the public import and follow [the isolated evaluation steps](EVALS.md#repeat-the-comparison). The default live model is Haiku 5.5. The benchmark also runs Sonnet 5.5. The live comparison and the screenshot benchmark incur API charges. Keep the local database and chat history private.
