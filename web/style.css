@@ -249,6 +249,21 @@ details {
   border-top: 1px solid #e1e8e6;
   margin-top: 15px;
 }
+.evidence:not([hidden]) {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 14px auto;
+  border: 1px solid #e1e8e6;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.caption {
+  overflow-wrap: anywhere;
+  max-height: 12em;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
 summary {
   cursor: pointer;
   font-weight: 600;

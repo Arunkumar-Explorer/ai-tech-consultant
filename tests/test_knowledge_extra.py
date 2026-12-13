@@ -281,3 +281,121 @@ class KnowledgeTests(unittest.IsolatedAsyncioTestCase):
         ):
             self.assertEqual(await read(self.client, SITE), ok)
             sleep.assert_awaited_once_with(15)
+
+    async def test_duplicate_screenshot_reused_and_indexed(self):
+        from task1.screenshots import CDN, inventory, process, save
+        from task1.sync import retain_captions
+        from task1.api import status
+
+        url = CDN + "production/123/panel.png"
+        with core.db() as c:
+            for page in ("a", "b"):
+                put(
+                    c,
+                    page,
+                    "Brand panel",
+                    "A set of controls",
+                    images=[dict(url=url, caption="")],
+                )
+        pending, counts = inventory()
+        self.assertEqual(counts, {"pending": 2})
+        self.assertEqual(pending, {url: {"a", "b"}})
+        image = httpx.Response(
+            200, content=b"test", headers={"content-type": "image/png"}
+        )
+        ocr = AsyncMock(return_value="Indigo button for brand colors")
+        with patch("task1.screenshots.read", return_value=image):
+            save([await process(self.client, url, pending[url], ocr)])
+        ocr.assert_awaited_once()
+        self.assertEqual(inventory(), ({}, {"captioned": 2}))
+        self.assertEqual(status()["checked"], 2)
+        self.assertTrue(retrieve("Indigo button")[0]["images"])
+        updates = [dict(url=url, caption=""), dict(url=url + "2", caption="")]
+        with core.db() as c:
+            retain_captions(c, "a", updates)
+        self.assertIn("Indigo", updates[0]["caption"])
+        self.assertFalse(updates[1]["caption"])
+
+    async def test_ocr_failure_states_and_replacement(self):
+        from task1.screenshots import CDN, inventory, process, save
+        from task1.api import status
+
+        url = CDN + "test.png"
+        with core.db() as c:
+            put(
+                c,
+                "a",
+                "Test page",
+                "Some body text",
+                images=[{"url": url}, {"url": "https://example.org/other"}],
+            )
+        with patch("task1.screenshots.read", side_effect=httpx.ReadTimeout("timeout")):
+            result = await process(self.client, url, {"a"}, AsyncMock())
+            self.assertEqual(result[2], "retry")
+        self.assertEqual(inventory()[1], {"pending": 1, "outside_cdn": 1})
+        image = httpx.Response(
+            200, content=b"test", headers={"content-type": "image/png"}
+        )
+        with patch("task1.screenshots.read", return_value=image):
+            save([await process(self.client, url, {"a"}, AsyncMock(return_value=""))])
+        self.assertEqual(status()["checked"], 1)
+        self.assertEqual(status()["captions"], 0)
+        self.assertEqual(inventory()[1], {"no_text": 1, "outside_cdn": 1})
+        with core.db() as c:
+            put(c, "a", "New page", "Updated", images=[])
+        save([(url, {"a"}, "captioned", "Old screenshot")])
+        self.assertEqual(status()["images"], 0)
+
+    async def test_vision_fallback_limited_to_unread_cdn_images(self):
+        from task1.screenshots import CDN, describe, inventory
+        from task1.sync import Caption
+
+        with core.db() as c:
+            put(
+                c,
+                "a",
+                "Test",
+                "Guide",
+                images=[
+                    {"url": CDN + "a", "checked": True},
+                    {"url": CDN + "b", "checked": True},
+                    {"url": CDN + "c", "checked": True, "caption": "Existing OCR"},
+                    {"url": CDN + "d"},
+                    {"url": "https://example.org/image", "checked": True},
+                ],
+            )
+        with self.assertRaises(SystemExit):
+            await describe(2)
+        core.LIVE = True
+        image = httpx.Response(
+            200, content=b"dummy", headers={"content-type": "image/png"}
+        )
+        with (
+            patch("task1.screenshots.read", return_value=image) as fetch,
+            patch(
+                "core.ask",
+                side_effect=[
+                    Caption(legible=True, description="Select Indigo."),
+                    Caption(legible=False, description="Unrelated icon."),
+                ],
+            ) as model,
+            patch("builtins.print"),
+        ):
+            await describe(1)
+            model.assert_awaited_once()
+            await describe(2)
+            await describe(2)
+        self.assertEqual(fetch.await_count, 2)
+        self.assertEqual(
+            inventory()[1],
+            {"captioned": 2, "no_evidence": 1, "pending": 1, "outside_cdn": 1},
+        )
+
+    def test_product_is_a_topic_and_configured_is_not_one(self):
+        from task1.api import focus
+
+        self.assertIn("product", focus("How can I post products?"))
+        self.assertEqual(
+            focus("Where are the category filters configured?"),
+            focus("How can I configure category filters?"),
+        )

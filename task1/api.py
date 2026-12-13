@@ -25,11 +25,11 @@ STOP = set(
 where what this that how why would should has have could does can from with you
 your our they their and the for any about are into add set get want need use using
 enable when here please help tell more site website brilliant directories directory
-admin native built product custom thanks like there but will today what which not
+admin native built custom thanks like there but will today what which not
 was had did may only also now really just possible best via step steps who ask
 client customer consultant hi hello kindly trying try find show give explain
 possible available supportable change changed edit update new create setup
-configure manage access open include included includes located features options
+configure configured configuring see manage access open include included includes located features options
 alongside currently completely different best way via right now activate activation
 """.split()
 )
@@ -430,11 +430,14 @@ def status() -> dict:
         row = c.execute("select * from sync order by id desc limit 1").fetchone()
         counts = c.execute("""select count(*) articles,coalesce(sum(json_array_length(images)),0) images from docs
                               where origin!='expert'""").fetchone()
-        captions = c.execute("""select count(*) from docs,json_each(images)
-                            where json_extract(value,'$.caption')!=''""").fetchone()[0]
+        captions, checked = c.execute("""select
+            count(*) filter(where json_extract(value,'$.caption')!=''),
+            count(*) filter(where json_extract(value,'$.checked') or json_extract(value,'$.caption')!='')
+            from docs,json_each(images) where origin!='expert'""").fetchone()
         return dict(
             **dict(counts),
             captions=captions,
+            checked=checked,
             sync=dict(row) if row else None,
             tickets=c.execute(
                 "select count(*) from tickets where answer is null"

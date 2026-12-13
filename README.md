@@ -11,14 +11,24 @@ The default uses local excerpts and rule-based previews. Six starter notes work 
 ## Try the three workflows
 
 1. Ask whether WordPress hosting is supported. Open the evidence. Ask an unsupported question, teach a reviewed answer and repeat the question.
-2. Select one of 50 sample emails or paste a new one. Edit the draft and approve it to the local outbox. No email leaves the app.
-3. Generate the LocalCare sample. Review its proposal, approve it, then select the follow-up and compare costs. The three sample transcripts are development fixtures.
+2. Select one of 50 AI-generated sample emails or paste a new one. Edit the draft and approve it to the local outbox. No email leaves the app.
+3. Generate the LocalCare sample. Review its proposal, approve it, then select the follow-up and compare costs. The three transcripts are AI-generated examples of two projects and a follow-up. No meetings were recorded for these examples.
 
 ## Live mode and verification
 
 Copy `.env.example` to `.env`. Set your Anthropic key locally, verify model IDs and rates, choose a budget, set `MODE=live` and restart. Content sent for live inference can include meeting notes, email text and examples. Use consented test data. To enable screenshot descriptions, set a small positive `VISION_LIMIT` per sync. Costs are estimates. Confirm actual usage in the provider console.
 
-For local screenshot text recognition on Windows, install `python -m pip install -r requirements-ocr.txt` in the interpreter that runs the app, set `LOCAL_OCR=yes` and choose a positive `VISION_LIMIT`. This processes a limited number of images per pass. It can read labels but cannot reliably identify visual states.
+## Screenshot indexing on Windows
+
+After the article import finishes, run these commands in the same Python environment as the app. The Windows language pack must support OCR.
+
+```powershell
+python -m pip install -r requirements-ocr.txt
+python -m task1.screenshots
+python -m task1.screenshots --limit 0
+```
+
+The first scan fetches public Freshdesk attachments, reads labels locally and saves progress in batches. Rerun to resume. Use `--limit 100` for a smaller batch. Set `LOCAL_OCR=yes` and a positive `VISION_LIMIT` for future scheduled scans. To check low-text images separately with Claude, use `python -m task1.screenshots --describe-limit 20` in live mode. This last command incurs API charges. The searchable index stays local and is rebuilt on each new installation.
 
 Run `python -m unittest discover -s tests -v` and `python -m evals.run`. Paid comparisons require explicit `--live` and live configuration. See [design](DESIGN.md), [results](EVALS.md) and [AI usage](AI_LOG.md). Local API documentation covers [knowledge](http://127.0.0.1:8765/brain/docs) and [other workflows](http://127.0.0.1:8765/docs).
 

@@ -36,9 +36,17 @@ A separate longer sample exposed a paraphrased quotation. Long blocks now use nu
 
 ## Index and offline behavior
 
-The sitemap listed 1,560 URLs. Two passes stored 1,559 records including a video-only page excluded from answers. One returned 404. The index contained 6,237 image links. Windows OCR stored 34 captions from 36 candidates. Screenshot coverage remains partial.
+The sitemap listed 1,560 URLs. Two passes stored 1,559 records including a video-only page excluded from answers. One returned 404. The index contained 6,237 image links. The initial Windows OCR pilot stored 34 captions from 36 candidates. The paired live figures above use that earlier index.
 
 On the same public index the [offline comparison](evals/paired-offline.jsonl) passed 21/25 questions, 22/23 emails and 16/22 scope cases without paid calls. Local rules struggle with unfamiliar requirements. A separate earlier [60-case suite](evals/offline.jsonl) passed 56 checks after import. Its smaller starter-only run passed 43. Let the import finish before evaluating retrieval.
+
+## Expanded screenshot index and inbox checks
+
+The subsequent Windows scan checked all 6,231 Freshdesk attachment references across 6,169 distinct URLs. Of those references, 6,214 received text from local OCR. Haiku reviewed the 17 low-text images for about $0.0022 and supplied six additional descriptions. Eleven images lacked useful evidence. Four logo links, a mail icon and an article URL outside the attachment collection were excluded. The final 6,220 searchable captions measure coverage. A label can be misread, and a screenshot alone may omit important steps.
+
+The [offline rerun](evals/after-ocr.jsonl) passed 23/25 knowledge questions, 22/23 inbox cases and 16/22 scope cases. Query normalization also changed to preserve product names and ignore generic verbs. The improvement cannot be attributed solely to OCR. The live tables have not been rerun on this expanded index.
+
+A separate [fixture test](tests/test_email_dataset.py) verified 50 unique synthetic emails in seven categories, split 30/20. All 50 matched the expected local routing labels and produced reviewable drafts with no delivery on a fresh starter database. The labels are known during development. The test checks software behavior and cannot establish personal authorship.
 
 ## Repeat the comparison
 

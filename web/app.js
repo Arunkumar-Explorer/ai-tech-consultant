@@ -64,7 +64,7 @@ async function update() {
 }
 function details() {
   show(`<h2>Knowledge index</h2><div class="big">${info.articles} articles</div>
-<p>${info.images} image links · ${info.captions} captions</p><p>${esc(info.sync?.status || "Starter collection")} · ${info.sync?.done || 0} updated · ${info.sync?.errors || 0} errors</p>
+<p>${info.images} image links · ${info.captions} searchable captions${info.checked == null ? "" : " · " + info.checked + " checked"}</p><p>${esc(info.sync?.status || "Starter collection")} · ${info.sync?.done || 0} updated · ${info.sync?.errors || 0} errors</p>
 <p class="muted">${esc(info.sync?.detail)}<br>Estimated Claude usage $${info.spend.toFixed(4)}</p>
 ${btn("Refresh index", "syncNow()", "primary")} <a href="/brain/docs" target="_blank">API docs</a>`);
 }
@@ -74,11 +74,23 @@ async function syncNow() {
   await update();
   notify("Refresh started");
 }
+function screenshot(image, index) {
+  const url = String(image.url || "");
+  if (!url.startsWith("https://")) return "";
+  const caption = String(image.caption || "");
+  const preview = url.startsWith("https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/")
+    ? `<img class="evidence" alt="Help article screenshot ${index + 1}" loading="lazy"
+        referrerpolicy="no-referrer" src="${esc(url)}" onerror="this.hidden=true">`
+    : "";
+  return `<details><summary>Screenshot ${index + 1}</summary>
+    <a href="${esc(url)}" target="_blank" rel="noreferrer">${preview}Open full-size image ↗</a>
+    <p class="caption">${esc(caption)}</p></details>`;
+}
 function refs(s) {
   return s
     .map(
       (x) =>
-        `<details><summary>${esc(x.title)}</summary><p>${esc(x.excerpt)}</p>${x.url.startsWith("https://") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">View article ↗</a>` : "Verified expert"} ${x.images.map((i,n) => `<details><summary>Screenshot ${n+1}</summary><p>${esc(i.caption)}</p><a href="${esc(i.url)}" target="_blank" rel="noopener">View screenshot ↗</a></details>`).join("")}</details>`,
+        `<details><summary>${esc(x.title)}</summary><p>${esc(x.excerpt)}</p>${x.url.startsWith("https://") ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">View article ↗</a>` : "Verified expert"} ${x.images.map(screenshot).join("")}</details>`,
     )
     .join("");
 }
@@ -96,12 +108,12 @@ async function go(name) {
   } else if (name === "inbox") {
     mails = await api("/inbox/samples");
     screenArea.innerHTML = `<div class="row"><h1>Customer inbox</h1><div class="actions">${btn("Local outbox", "outbox()")}${btn("+ New email", "selectMail(-1)", "primary")}</div></div>
- <div class="grid split"><article><h2>Sample emails · ${mails.length}</h2><input placeholder="Find a message" oninput="list(this.value)"><div id="list" class="list"></div></article><article id="mail"></article></div>`;
+ <div class="grid split"><article><h2>Sample emails · ${mails.length}</h2><small>AI-generated practice messages</small><input placeholder="Find a message" oninput="list(this.value)"><div id="list" class="list"></div></article><article id="mail"></article></div>`;
     list("");
     selectMail(0);
   } else {
     meetings = await api("/scope/samples");
-    screenArea.innerHTML = `<h1>Meeting to proposal</h1><div class="grid split"><article><h2>Meeting notes</h2><label>Sample or own transcript<select id="sample" onchange="fillMeeting()"><option value="-1">Paste your transcript</option><option value="0">Sample · LocalCare</option><option value="1">Sample · TradeGuild</option><option value="2">Sample · LocalCare follow-up</option></select></label>
+    screenArea.innerHTML = `<h1>Meeting to proposal</h1><div class="grid split"><article><h2>Meeting notes</h2><small>The three samples are AI-generated scenarios.</small><label>Sample or own transcript<select id="sample" onchange="fillMeeting()"><option value="-1">Paste your transcript</option><option value="0">Sample · LocalCare</option><option value="1">Sample · TradeGuild</option><option value="2">Sample · LocalCare follow-up</option></select></label>
  <label>Project<input id="project"></label><label>Approved baseline<select id="base"></select></label><label>Hourly rate (USD)<input id="rate" type="number" min="1" value="75"></label><label>Import text file<input type="file" accept=".txt,.md" onchange="readTranscript(this)"></label><label>Transcript<textarea id="transcript" rows="7"></textarea></label>
  ${btn("Generate scope →", "generate()", "primary")}<div id="history"></div></article><article id="scope"><h2>Scope preview</h2><p>Choose a sample or paste meeting notes. Approve the first version before comparing a follow-up.</p></article></div>`;
     await historyList();

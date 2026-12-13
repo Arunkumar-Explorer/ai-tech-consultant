@@ -302,6 +302,26 @@ async def vision(client: httpx.AsyncClient, limit: int) -> int:
     return count
 
 
+def retain_captions(c, url, images):
+    """Retain processed public attachments when only the surrounding text changes."""
+    previous = c.execute(
+        "select images from docs where url=? and origin='web'", (url,)
+    ).fetchone()
+    if not previous:
+        return
+    old = {im["url"]: im for im in json.loads(previous[0])}
+    for im in images:
+        prior = old.get(im["url"], {})
+        if (
+            im["url"].startswith(
+                "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/"
+            )
+            and prior.get("caption")
+            and not im.get("caption")
+        ):
+            im.update(checked=True, caption=prior["caption"])
+
+
 def begin() -> int:
     with db() as c:
         c.execute("begin immediate")
@@ -350,6 +370,8 @@ async def sync(job: int, batch: int | None = None) -> None:
                     page.close()
                     title, body, section, folder, images = page.result()
                     with db() as c:
+                        c.execute("begin immediate")
+                        retain_captions(c, url, images)
                         put(c, url, title, body, stamp, section, folder, images)
                         c.execute("update sync set done=done+1 where id=?", (job,))
                 except (ValueError, httpx.HTTPError) as exc:
