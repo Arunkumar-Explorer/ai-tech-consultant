@@ -6,9 +6,11 @@ import asyncio
 import base64
 import json
 import os
+import sqlite3
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 import httpx
@@ -22,15 +24,15 @@ MAP = SITE + "/support/sitemap.xml"
 
 
 def put(
-    c,
+    c: sqlite3.Connection,
     url: str,
     title: str,
     body: str,
-    stamp="",
-    section="",
-    folder="",
-    images=None,
-    origin="web",
+    stamp: str = "",
+    section: str = "",
+    folder: str = "",
+    images: list[dict[str, Any]] | None = None,
+    origin: str = "web",
 ) -> None:
     images = images or []
     c.execute(
@@ -74,7 +76,7 @@ class Article(HTMLParser):
         self.embedded_video = False
         self.trail: list[str] = []
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = dict(attrs)
         if "breadcrumb" in (a.get("class") or "").split():
             self.crumb = True
@@ -101,7 +103,7 @@ class Article(HTMLParser):
                     {"url": url, "alt": a.get("alt") or "", "caption": ""}
                 )
 
-    def handle_endtag(self, tag):
+    def handle_endtag(self, tag: str) -> None:
         if tag == "div":
             self.crumb = False
         if tag == "a":
@@ -113,7 +115,7 @@ class Article(HTMLParser):
         if tag in ("style", "script"):
             self.skip = False
 
-    def handle_data(self, data):
+    def handle_data(self, data: str) -> None:
         text = " ".join(data.split())
         if self.link and self.crumb and text:
             self.trail.append(text)
@@ -123,7 +125,7 @@ class Article(HTMLParser):
             else:
                 self.parts.append(text + " ")
 
-    def result(self) -> tuple:
+    def result(self) -> tuple[str, str, str, str, list[dict]]:
         lines = [s.strip() for s in "".join(self.parts).splitlines() if s.strip()]
         body = "\n".join(s for s in lines if not s.startswith("Link:"))
         if not body and self.embedded_video:
@@ -148,8 +150,27 @@ def entries(xml: bytes) -> dict[str, str]:
     return rows
 
 
-def reconcile(rows: dict[str, str]) -> tuple[list, int]:
+def reconcile(rows: dict[str, str]) -> tuple[list[tuple[str, str]], int]:
+    if not rows:
+        raise ValueError("Refusing to reconcile an empty sitemap.")
     with db() as c:
+        c.execute("begin immediate")
+        # The small starter collection uses stable numeric URLs. The sitemap
+        # appends a slug. Keep starters usable until the corresponding fetch succeeds.
+        aliases = {}
+        for url in rows:
+            prefix, separator, slug = url.rpartition("/")
+            aliases[prefix + separator + slug.partition("-")[0]] = url
+        for doc in c.execute("select url from docs where origin='starter'").fetchall():
+            old = doc["url"]
+            new = aliases.get(old)
+            if (
+                new
+                and old != new
+                and not c.execute("select 1 from docs where url=?", (new,)).fetchone()
+            ):
+                c.execute("update docs set url=? where url=?", (new, old))
+                c.execute("update search set url=? where url=?", (new, old))
         saved = dict(
             c.execute("select url,stamp from docs where origin!='expert'").fetchall()
         )
@@ -179,10 +200,18 @@ async def read(client: httpx.AsyncClient, url: str) -> httpx.Response:
                 return r
             r.raise_for_status()
             return r
-        except httpx.HTTPError:
+        except httpx.HTTPError as exc:
             if retry == 2:
                 raise
-            await asyncio.sleep(3 * 2**retry)
+            delay = 3 * 2**retry
+            if isinstance(exc, httpx.HTTPStatusError):
+                status = exc.response.status_code
+                if status < 500 and status not in (408, 429):
+                    raise
+                retry_after = exc.response.headers.get("retry-after", "")
+                if retry_after.isdigit():
+                    delay = max(delay, min(300, int(retry_after)))
+            await asyncio.sleep(delay)
     raise RuntimeError
 
 
@@ -219,17 +248,20 @@ async def vision(client: httpx.AsyncClient, limit: int) -> int:
                 continue
             mime = img.headers.get("content-type", "").split(";")[0]
             if (
-                mime not in ("image/jpeg", "image/png", "image/gif", "image/webp")
+                img.status_code == 404
+                or mime not in ("image/jpeg", "image/png", "image/gif", "image/webp")
                 or len(img.content) > 3700000
             ):
-                continue
-            if local:
+                # Persist non-actionable images, or a small batch will keep
+                # selecting the very same unsupported file on every pass.
+                result = Caption(description="", legible=False)
+            elif local:
                 from task1.ocr import recognize
 
                 try:
                     text = await recognize(img.content)
                 except (ValueError, OSError):
-                    continue
+                    text = ""
                 result = Caption(
                     description="Screenshot text (OCR): " + text, legible=len(text) > 10
                 )
@@ -250,6 +282,12 @@ async def vision(client: httpx.AsyncClient, limit: int) -> int:
                 checked=True, caption=result.description if result.legible else ""
             )
             with db() as c:
+                c.execute("begin immediate")
+                current = c.execute(
+                    "select stamp from docs where url=?", (d["url"],)
+                ).fetchone()
+                if not current or current["stamp"] != d["stamp"]:
+                    break
                 put(
                     c,
                     d["url"],
@@ -259,6 +297,7 @@ async def vision(client: httpx.AsyncClient, limit: int) -> int:
                     d["section"],
                     d["folder"],
                     images,
+                    origin=d["origin"],
                 )
     return count
 
@@ -308,6 +347,7 @@ async def sync(job: int, batch: int | None = None) -> None:
                         continue
                     page = Article(url)
                     page.feed(r.text)
+                    page.close()
                     title, body, section, folder, images = page.result()
                     with db() as c:
                         put(c, url, title, body, stamp, section, folder, images)

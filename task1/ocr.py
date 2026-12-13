@@ -1,4 +1,5 @@
 """Optional text recognition on Windows. Raw screenshot text stays local."""
+
 from winrt.windows.graphics.imaging import BitmapDecoder
 from winrt.windows.media.ocr import OcrEngine
 from winrt.windows.storage.streams import DataWriter, InMemoryRandomAccessStream

@@ -46,7 +46,7 @@ async function api(path, data) {
     notify(e.message);
     throw e;
   } finally {
-    document.body.classList.remove("busy");
+    if (data) document.body.classList.remove("busy");
   }
 }
 function show(html) {
@@ -113,14 +113,23 @@ async function queue() {
     rows
       .map(
         (t) =>
-          `<div class="card">${esc(t.question)}<textarea aria-label="Expert answer" id="t${t.id}"></textarea>${btn("Teach answer", "resolveTicket(" + t.id + ")")}</div>`,
+          `<div class="card">${esc(t.question)}<textarea aria-label="Expert answer" id="t${t.id}"></textarea>${btn("Teach answer", "resolveTicket(" + t.id + ")")+btn("Case only","resolveTicket("+t.id+",false)")}</div>`,
       )
       .join("") || '<p class="muted">No open questions.</p>';
 }
-async function resolveTicket(id) {
-  await api("/brain/tickets/" + id + "/resolve", { answer: $("t" + id).value });
+async function withdraw(id) {
+  await api("/brain/tickets/"+id+"/withdraw",{});
+  $("undo")?.remove();
   await queue();
-  notify("Saved. Ask the question again.");
+}
+async function resolveTicket(id,reusable=true) {
+  await api("/brain/tickets/" + id + "/resolve", { answer: $("t" + id).value,reusable });
+  if(reusable){
+    $("undo")?.remove();
+    $("queue").insertAdjacentHTML("beforebegin",'<span id="undo">'+btn("Undo last teaching","withdraw("+id+")")+"</span>");
+  }
+  await queue();
+  notify(reusable?"Saved. Ask the question again.":"Closed for this case only.");
 }
 function suggest(b) {
   $("q").value = b.textContent;
@@ -159,21 +168,30 @@ function selectMail(i) {
     (current
       ? `<small>Sample · ${esc(current.name)}</small><h2>${esc(current.subject)}</h2><p class="copy">${esc(current.body)}</p>`
       : '<input id="name" placeholder="Sender"><input id="subject" placeholder="Subject"><textarea id="body" placeholder="Paste an email"></textarea>') +
-    btn("Draft reply", "compose()", "primary") +
+    '<details><summary>Earlier messages in this thread</summary><textarea id="thread" aria-label="Earlier messages"></textarea></details>'+
+    '<p><label><input type="checkbox" style="width:auto" id="localOnly"> Auto-approve to local outbox when eligible (20 unchanged replies)</label></p>'+
+    btn("Draft reply", "compose()", "primary") + " " + btn("Write my own","writeReply()") +
     '<div id="reply"></div>';
 }
+function message() {
+ return {...(current || {name:$("name").value||"Customer",subject:$("subject").value,body:$("body").value}),context:$("thread").value}
+}
+function writeReply(){
+ draft=null;
+ $("reply").innerHTML='<label>Your reply<textarea id="letter" rows="7"></textarea></label>'+btn("Save to local outbox","manualReply()","primary")
+}
+async function manualReply(){
+ await api("/inbox/manual",{...message(),final:$("letter").value});
+ $("reply").textContent="Human reply saved. Category streak reset.";
+}
 async function compose() {
-  draft = await api(
-    "/inbox/draft",
-    current || {
-      name: $("name").value || "Customer",
-      subject: $("subject").value,
-      body: $("body").value,
-    },
-  );
+  draft = await api("/inbox/draft",{...message(),auto_local:$("localOnly").checked});
+  if(draft.delivered){
+    $("reply").innerHTML='<p>Delivered to local outbox.</p><pre>'+esc(draft.reply)+'</pre>'; return
+  }
   $("reply").innerHTML =
     `<div class="card"><div class="row"><h2>Suggested reply</h2><small class="warn">${draft.category.replaceAll("_", " ")} · ${draft.eligible ? "Eligible" : "Review"}</small></div>
- <textarea id="letter" rows="8">${esc(draft.reply)}</textarea><div class="muted">${draft.streak}/20 unchanged · ${draft.examples} style examples · No external delivery</div>
+ <p class="muted">${esc(draft.risk_reason)}</p><textarea id="letter" rows="8">${esc(draft.reply)}</textarea><div class="muted">${draft.streak}/20 unchanged · ${draft.examples} style examples · No external delivery</div>
  <div class="actions">${btn("Approve to local outbox", "review('send')", "primary")}${btn("Escalate", "review('escalate')")}</div>${refs(draft.sources)}</div>`;
 }
 async function review(action, id = draft.id) {
@@ -189,6 +207,7 @@ async function outbox() {
   const a = await api("/inbox/activity");
   show(
     "<h2>Local outbox</h2>" +
+    Object.entries(a.metrics).map(([k,m])=>`<p><b>${esc(k.replaceAll("_"," "))}</b> · ${a.streaks[k]||0}/20 streak<br>${m.unchanged} unchanged · ${m.edited} edited · ${m.written} written<br>Unchanged rate, latest 10 vs previous 10 · ${[m.recent_unchanged_rate,m.previous_unchanged_rate].map(x=>x==null?"—":Math.round(x*100)+"%").join(" / ")}</p>`).join("")+
       (a.history
         .map(
           (d) =>
@@ -278,7 +297,7 @@ function render(d) {
     `<div class="row"><h2>${esc(d.project)} · v${d.version}</h2><small>${d.approved ? "Approved" : "Draft"}</small></div>
  <div class="big">${d.hours} h &nbsp; · &nbsp; $${d.price.toLocaleString()}</div>
  ${d.baseline ? `<p>Change from baseline &nbsp; ${d.delta} h / $${d.cost_delta}</p><div id="diff${d.id}"></div>` : ""}
- ${d.items.map((i) => `<div class="card"><div class="row"><b>${esc(i.title)}</b><b>${i.hours} h · $${i.hours * d.rate}</b></div><small>${i.approach}</small> <small class="${i.extra ? "warn" : ""}">${i.change} ${i.extra ? "· Review separately" : ""}</small><p>${esc(i.acceptance)} ${esc(i.question)}</p><details><summary>Meeting evidence</summary>${esc(i.quote)}${refs(i.sources)}</details></div>`).join("")}
+ ${d.items.map((i) => `<div class="card"><div class="row"><b>${esc(i.title)}</b><b>${i.hours} h · $${i.hours * d.rate}</b></div><small>${i.approach}</small> <small class="${i.extra ? "warn" : ""}">${i.change} ${i.extra ? "· Review separately" : ""}</small><p>${esc(i.acceptance)} ${esc(i.question)}</p>${i.tasks?.length?`<details><summary>Developer estimate</summary>${i.tasks.map(t=>`<p>${esc(t.task)} · ${t.hours} h · $${t.price}</p>`).join("")}</details>`:""}<details><summary>Meeting evidence</summary>${esc(i.quote)}${refs(i.sources)}</details></div>`).join("")}
  ${d.removed.map((r) => "<p>Removed · " + esc(r) + "</p>").join("")}<details><summary>Client proposal</summary><pre>${esc(d.proposal)}</pre></details>
  <div class="actions">${d.approved ? `<a href="/scope/${d.id}/export">Download approved proposal ↓</a>` : btn("Approve version", "approve(" + d.id + ")", "primary")}</div>`;
   if (d.baseline) compareVersion(d);
