@@ -1,0 +1,10 @@
+[
+ ["12000001016","Default social media sharing image","In General Settings select a default image for social media sharing. A page-specific image takes precedence."],
+ ["12000001204","Country code for a member import","When importing members, provide the ISO 3166 two-letter country code."],
+ ["12000046951","Member reviews","Manage member reviews in the admin area under Interactions and Member Reviews."],
+ ["12000078953","Member search by category and location","In Design Settings open Homepage and choose Search Box / Call To Action. Check that the selected search module supports your category and location inputs."],
+ ["12000055835","Google Maps API for location search","If the map or location search fails, check that the required Google Maps APIs are enabled."],
+ ["12000078267","Checkout page settings","Review the checkout page controls before planning custom changes to the membership checkout experience."],
+ ["12000002343","Post a product","From the member dashboard, select Products in the sidebar to post a product. Availability depends on the membership plan."],
+ ["12000007988","When a member can see lead contact information","The initial lead preview hides contact information. The member must accept or purchase the lead to see those details."]
+]

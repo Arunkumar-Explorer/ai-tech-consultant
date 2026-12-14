@@ -1,5 +1,9 @@
 # Consult Desk
 
+[Try the public browser demo](https://arunkumar-explorer.github.io/ai-tech-consultant/) · [Python source](https://github.com/Arunkumar-Explorer/ai-tech-consultant/tree/codex/python)
+
+The public demo runs the three Python workflows with Pyodide, SQLite and 14 sample articles in a browser tab. Reloading clears session data. It downloads its runtime on first use. Claude, the full importer and OCR are available when running locally. To build the static demo, run `python pages/build.py` and serve `private/public-site` over HTTP.
+
 A support team can check a product fact, review a customer reply and price a change from meeting notes in one local workspace. All three services use Python. The shared browser interface uses HTML, CSS and plain JavaScript. No Node installation is required.
 
 ## Start on Windows

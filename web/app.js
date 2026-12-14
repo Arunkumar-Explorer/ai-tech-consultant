@@ -22,6 +22,7 @@ async function api(path, data) {
     notify("Working…");
   }
   try {
+    if (window.browserAPI) return await window.browserAPI(path, data);
     const r = await fetch(
       path,
       data
@@ -55,7 +56,7 @@ function show(html) {
 }
 async function update() {
   info = await api("/overview");
-  $("mode").textContent = info.live ? "Claude · live" : "Local · offline";
+  $("mode").textContent = window.browserAPI ? "Browser demo · offline" : info.live ? "Claude · live" : "Local · offline";
   $("health").textContent =
     info.articles.toLocaleString() +
     " articles  ·  " +
@@ -63,6 +64,12 @@ async function update() {
     " ↗";
 }
 function details() {
+  if (window.browserAPI) {
+    show(`<h2>Browser demo</h2><p>This tab runs the Python workflows with a sample index of ${info.articles} articles. Drafts, expert answers and proposals disappear on refresh. No email is sent.</p>
+    <p>For live Claude responses, screenshot search and the full importer, run the Python project locally.</p>
+    <a target="_blank" rel="noopener" href="https://github.com/Arunkumar-Explorer/ai-tech-consultant/tree/codex/python">View Python project</a>`);
+    return;
+  }
   show(`<h2>Knowledge index</h2><div class="big">${info.articles} articles</div>
 <p>${info.images} image links · ${info.captions} searchable captions${info.checked == null ? "" : " · " + info.checked + " checked"}</p><p>${esc(info.sync?.status || "Starter collection")} · ${info.sync?.done || 0} updated · ${info.sync?.errors || 0} errors</p>
 <p class="muted">${esc(info.sync?.detail)}<br>Estimated Claude usage $${info.spend.toFixed(4)}</p>
@@ -314,6 +321,16 @@ function render(d) {
  <div class="actions">${d.approved ? `<a href="/scope/${d.id}/export">Download approved proposal ↓</a>` : btn("Approve version", "approve(" + d.id + ")", "primary")}</div>`;
   if (d.baseline) compareVersion(d);
 }
-update();
-go("knowledge");
-setInterval(update, 20000);
+async function boot() {
+  const controls = document.querySelectorAll("header button, #health");
+  controls.forEach(b => b.disabled = true);
+  try {
+    await update();
+    await go("knowledge");
+    controls.forEach(b => b.disabled = false);
+    if (!window.browserAPI) setInterval(update, 20000);
+  } catch {
+    screenArea.innerHTML = '<article><h2>Could not open Consult Desk</h2><p>Check your connection and reload.</p><button onclick="location.reload()">Try again</button></article>';
+  }
+}
+boot();
